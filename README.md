@@ -20,6 +20,30 @@
 ![主界面（深色）](docs/screenshots/main-headerenc.png)
 ![主界面（浅色）](docs/screenshots/main-light.png)
 
+## 官方下载站
+
+下载站是纯静态站点，源码位于 [`site/`](site/)，使用 Cloudflare Pages 托管（免费 `*.pages.dev` 子域名，无需购买域名）：
+
+- **在线地址**：<https://ycompress-download.pages.dev>（首次部署后生效）
+- **站内直链**：`site/downloads/YCompress-v1.0.0-win-x64.exe`（3,200,641 字节，SHA-256 `B17A8A4FC0917A7B9C692DB4EA60640973F73630709352068BEC1D93814ABAFB`，与 GitHub Release 资源完全一致）
+- **站内短链**（`site/_redirects`）：`/download`、`/download/windows` 重定向到站内 EXE；`/github`、`/releases` 重定向到 GitHub 仓库 / Releases
+- **Web 版宣传片**：`site/assets/video/YCompress-promo-web.mp4`（约 23.92 MiB，1080p H.264 + AAC，低于 Cloudflare Pages 单文件 25 MiB 上限；原始 84 MB 版仍通过 GitHub Release 分发）
+- **安全响应头**（`site/_headers`）：CSP（仅允许同源脚本 / 样式 / 媒体）、`X-Content-Type-Options: nosniff`、`X-Frame-Options: SAMEORIGIN`、`Referrer-Policy`、`Permissions-Policy`；EXE 强制 `application/octet-stream` + `Content-Disposition: attachment`
+- **页面结构**：首屏、功能亮点、YZP 专属格式、真实界面截图预览（支持灯箱）、横向对比表、宣传片与横 / 竖版宣传图、下载与 SHA-256 校验、安装说明、FAQ；默认深色主题，可切换浅色并记住选择；支持移动端与 `prefers-reduced-motion`
+
+本地预览与部署：
+
+```powershell
+# 本地静态预览（任选其一）
+npx serve site
+python -m http.server 8080 -d site
+
+# 部署到 Cloudflare Pages（需要已登录 Wrangler 或设置 CLOUDFLARE_API_TOKEN）
+npx wrangler pages deploy site --project-name ycompress-download
+```
+
+也可以在 Cloudflare Dashboard → Workers & Pages 中连接本仓库，构建命令留空、输出目录填 `site`；或直接上传 `site/` 目录。项目配置见 [`wrangler.toml`](wrangler.toml)。
+
 ## 内置安装 / 修复 / 卸载
 
 `dist\Y压缩.exe` 本身同时是主程序、安装向导和卸载程序：安装界面、`使用说明.txt`、`7-Zip-License.txt`、许可说明、7-Zip 引擎、图标全部嵌入在这一个 EXE 中，**不依赖任何其他文件**。安装目录中的 `uninstall.exe` 也是安装时由当前 EXE 复制自身生成，具备同样的内置卸载界面。
@@ -294,6 +318,8 @@ Y压缩/
 │  └─ Converters/
 ├─ docs/screenshots/         # 界面截图
 ├─ promo/                    # 代码生成的 60 秒宣传片（MP4 + HTML/CSS/JS 时间轴 + 音频合成 / 渲染脚本）
+├─ site/                     # 官方下载站（纯静态 HTML/CSS/JS + 截图 / 宣传片 Web 版 / 站内安装包直链）
+├─ wrangler.toml             # Cloudflare Pages 项目配置（输出目录 ./site）
 ├─ tools/                    # 图标生成脚本、离线 NuGet 配置
 ├─ README.md
 └─ doc.txt                   # 开发文档文字提取（原始规格）

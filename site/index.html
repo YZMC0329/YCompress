@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y压缩 — 轻量、无广告、不捆绑的 Windows 压缩解压工具</title>
+<meta name="description" content="Y压缩是一款轻量、无广告、不捆绑的 Windows 压缩 / 解压工具，内置 YZP 专属格式与 7-Zip 24.09，支持 ZIP / 7Z / RAR / TAR 等格式与 AES-256 加密。立即免费下载 Windows x64 版。">
+<meta name="theme-color" content="#081221">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Y压缩 — 只认 YZP 的轻量 Windows 压缩工具">
+<meta property="og:description" content="约 3.2 MB 单文件，无广告、不捆绑；YZP 专属格式 + 全格式兼容 + AES-256 加密 + 内置安装向导。免费下载 Windows x64 版。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<svg width="0" height="0" class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-logo-y" viewBox="0 0 64 64"><path d="M16 15 L32 34 L48 15 M32 34 V50" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 12l2.4 2.4 4.6-4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 7l8 4 8-4M12 11v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9.5l3.2 2.5L7 14.5M12.5 14.5H17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0l-5-5m5 5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Y压缩 首页">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-logo-y"></use></svg></span>
+      <span class="brand-name">Y压缩</span>
+      <span class="brand-en">YCompress</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#features">功能特色</a>
+      <a href="#yzp">YZP 格式</a>
+      <a href="#screenshots">界面预览</a>
+      <a href="#compare">横向对比</a>
+      <a href="#media">宣传片</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换浅色主题" title="切换深色 / 浅色主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/YZMC0329/YCompress" target="_blank" rel="noopener" aria-label="GitHub 开源仓库" title="GitHub 开源仓库">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"></use></svg>
+      </a>
+      <a class="btn btn-primary btn-sm header-cta" href="#download">下载</a>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mainNav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <canvas id="heroCanvas"></canvas>
+      <div class="hero-grid"></div>
+      <div class="hero-glow hero-glow-a"></div>
+      <div class="hero-glow hero-glow-b"></div>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>v1.0.0 · Windows 10 / 11 x64 · MIT 开源</div>
+        <h1>一个窗口<br>搞定<em>压缩与解压</em></h1>
+        <p class="hero-sub">轻量、无广告、不捆绑。内置只有 Y压缩 能读写的 <strong>YZP 专属格式</strong>，同时兼容 ZIP / 7Z / RAR 等常见压缩包。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="downloads/YCompress-v1.0.0-win-x64.exe" download="YCompress-v1.0.0-win-x64.exe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>免费下载 Y压缩.exe
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/YZMC0329/YCompress" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"></use></svg>在 GitHub 查看源码
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>Windows x64 · 约 3.2 MB</span>
+          <span>需要 .NET 8 Desktop Runtime</span>
+          <span>无广告 · 不捆绑</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-window-glow" aria-hidden="true"></div>
+        <div class="app-window">
+          <div class="win-bar">
+            <div class="win-brand">
+              <span class="logo-mark tiny" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-logo-y"></use></svg></span>
+              <span>项目资料.yzp - Y压缩</span>
+            </div>
+            <div class="win-controls" aria-hidden="true"><span class="wc-min"></span><span class="wc-max"></span><span class="wc-close"></span></div>
+          </div>
+          <img src="assets/screenshots/main-yzp.png" width="1160" height="686" alt="Y压缩 主界面：打开项目资料.yzp，右侧显示 YZP 格式、加密状态与 CRC 信息" fetchpriority="high">
+        </div>
+        <div class="float-card float-yzp">
+          <span class="float-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-lock"></use></svg></span>
+          <div><b>YZP 专属格式</b><span>仅 Y压缩 可读写</span></div>
+        </div>
+        <div class="float-card float-ok">
+          <span class="float-check" aria-hidden="true">✓</span>
+          <div><b>测试结果：完整</b><span>逐文件 CRC32 全部通过</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stats-bar">
+        <div class="stat"><b>3.2<small> MB</small></b><span>单文件安装包</span></div>
+        <div class="stat"><b>10<small>+</small></b><span>支持常见压缩格式</span></div>
+        <div class="stat"><b>YZP</b><span>专属格式 + AES-256</span></div>
+        <div class="stat"><b>0</b><span>广告 · 弹窗 · 捆绑</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 功能特色 ===================== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">为什么选 Y压缩</span>
+          <h2>轻量、干净，还把<em>安全</em>放在心上</h2>
+        </div>
+        <p class="section-sub">没有弹窗、没有捆绑，也不靠“全家桶”盈利。一个约 3.2 MB 的单文件，把压缩、解压、加密和安装向导都装好。</p>
+      </div>
+
+      <div class="bento">
+        <article class="card card-yzp reveal">
+          <div class="card-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-lock"></use></svg></span><span class="card-num">01</span></div>
+          <h3>YZP 专属格式</h3>
+          <p>不是 ZIP，也不是 7Z。YZP 是 Y压缩 自有的压缩格式，<strong>只有 Y压缩 能压缩、能解压</strong>；即使改名为 .zip / .7z，第三方工具也无法识别。</p>
+          <div class="mini-rows">
+            <div class="mini-row bad"><span>7-Zip / WinRAR / 其他工具</span><b>✕ 无法识别</b></div>
+            <div class="mini-row good"><span>Y压缩</span><b>✓ 打开成功</b></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-shield"></use></svg></span><span class="card-num">02</span></div>
+          <h3>密码，只留在 Y压缩</h3>
+          <p>可选密码同时加密文件名、目录与内容；全程在进程内完成，不把密码传给 7-Zip 子进程。</p>
+          <div class="chips">
+            <span>PBKDF2 210,000 次</span><span>AES-256-GCM 目录</span><span>AES-256-CBC + HMAC</span><span>逐文件 CRC32</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-layers"></use></svg></span><span class="card-num">03</span></div>
+          <h3>全格式，一个就够</h3>
+          <p>内置 7-Zip 24.09 引擎，日常格式几乎全覆盖。</p>
+          <div class="fmt-cloud"><span class="hot">YZP</span><span>ZIP</span><span>7Z</span><span>RAR</span><span>TAR</span><span>GZ</span><span>XZ</span><span>BZ2</span><span>ISO</span><span>CAB</span></div>
+          <p class="card-note">可创建：YZP · ZIP · 7Z · TAR · TAR.GZ（RAR / ISO / CAB 仅解压）</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-window"></use></svg></span><span class="card-num">04</span></div>
+          <h3>现代界面，处处顺手</h3>
+          <p>深色 / 浅色主题、拖拽打开、右键菜单、单实例转交文件，Windows 10 / 11 都从容。</p>
+          <div class="theme-preview" aria-hidden="true">
+            <div class="theme-half dark"><span>深色</span></div>
+            <div class="theme-half light"><span>浅色</span></div>
+            <span class="theme-knob"></span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-terminal"></use></svg></span><span class="card-num">05</span></div>
+          <h3>命令行，也很顺手</h3>
+          <p>支持静默模式、<code>-p -</code> 管道密码与清晰返回码，批量处理与自动化脚本都能接上。</p>
+          <div class="mini-cli" aria-label="命令行示例">
+            <div><span class="c-cyan">PS&gt;</span> Y压缩.exe -silent -x 项目资料.yzp -p -</div>
+            <div><span class="c-green">✓</span> 解压完成，退出码 0</div>
+            <div><span class="c-cyan">PS&gt;</span> Y压缩.exe -silent -t 项目资料.yzp -p -</div>
+          </div>
+        </article>
+
+        <article class="card card-wide reveal">
+          <div class="install-copy">
+            <div class="card-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-box"></use></svg></span><span class="card-num">06</span></div>
+            <h3>一个 EXE，装好一切</h3>
+            <p>约 3.2 MB 的单文件，内嵌安装、修复、卸载向导；首次启动自动释放 7-Zip 24.09 到 <code>D:\YCompressData\bin</code>，不依赖外部安装包。</p>
+            <div class="chips"><span>单文件 3.2 MB</span><span>内置安装 / 修复 / 卸载</span><span>自动释放 7-Zip</span><span>无广告 · 不捆绑</span></div>
+          </div>
+          <div class="install-visual">
+            <div class="mini-window">
+              <div class="mini-win-bar">
+                <span class="mini-win-brand"><span class="logo-mark tiny" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-logo-y"></use></svg></span>Y压缩 安装程序</span>
+                <span class="win-dots" aria-hidden="true">● ● ●</span>
+              </div>
+              <img src="assets/screenshots/installer-welcome.png" width="952" height="628" loading="lazy" alt="Y压缩 内置安装向导欢迎页">
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== YZP 专属格式 ===================== -->
+  <section class="section yzp-section" id="yzp">
+    <div class="container">
+      <div class="yzp-panel reveal">
+        <div class="yzp-copy">
+          <span class="kicker">YZP · Y压缩专属格式</span>
+          <h2>不是 ZIP，也不是 7Z。<br>只认 <em>Y压缩</em>。</h2>
+          <p>YZP 是 Y压缩 自有的压缩格式：以文件头魔数 <code>YZPACK</code> 识别，不依赖扩展名。第三方解压工具无法打开它——这是设计目标，不是兼容性缺陷。</p>
+          <ul class="check-list">
+            <li><span class="tick">✓</span>魔数识别：改名为 .zip / .7z 仍由 Y压缩 按 YZP 打开</li>
+            <li><span class="tick">✓</span>Brotli 压缩（级别 0 仅存储，1–9 可调）</li>
+            <li><span class="tick">✓</span>可选密码同时加密文件名、目录与内容</li>
+            <li><span class="tick">✓</span>PBKDF2-HMAC-SHA256（210,000 次）+ AES-256-GCM / CBC + HMAC</li>
+            <li><span class="tick">✓</span>逐文件 CRC32 校验；损坏条目跳过并列出</li>
+            <li><span class="tick">✓</span>密码全程在 Y压缩 内处理，不传给 7-Zip 子进程</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>下载体验 YZP</a>
+            <a class="btn btn-ghost" href="https://github.com/YZMC0329/YCompress#yzp-专属格式" target="_blank" rel="noopener">技术说明<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          </div>
+        </div>
+        <div class="yzp-visual">
+          <div class="yzp-card">
+            <div class="yzp-glow" aria-hidden="true"></div>
+            <div class="yzp-card-head"><span class="file-dot" aria-hidden="true"></span><span>项目资料.yzp</span><span class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-lock"></use></svg></span></div>
+            <div class="yzp-word" aria-hidden="true">YZP</div>
+            <div class="yzp-rows">
+              <div class="yzp-row bad"><span>7-Zip / WinRAR</span><b>✕ 无法识别</b></div>
+              <div class="yzp-row good"><span>Y压缩</span><b>✓ 打开成功</b></div>
+            </div>
+            <div class="yzp-meta"><span>YZPACK · v1</span><span>Brotli · AES-256</span></div>
+          </div>
+          <div class="yzp-note"><span class="dot" aria-hidden="true"></span>只有 Y压缩 能压缩、能解压</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 界面预览 ===================== -->
+  <section class="section" id="screenshots">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">界面预览</span>
+          <h2>看一眼，就知道<em>顺手</em></h2>
+        </div>
+        <p class="section-sub">以下均为 Y压缩 真实界面截图，点击任意一张可查看大图。</p>
+      </div>
+      <div class="shots-grid">
+        <button class="shot shot-lg reveal" type="button" data-full="assets/screenshots/main-yzp.png" data-title="主界面" data-desc="YZP 格式、加密状态、条目列表与 CRC 一屏可见；支持拖拽打开与右键菜单。">
+          <span class="shot-media"><img src="assets/screenshots/main-yzp.png" width="1160" height="686" loading="lazy" alt="Y压缩 主界面截图"></span>
+          <span class="shot-cap"><b>主界面</b><span>YZP 格式、加密状态、条目与 CRC 一屏可见</span></span>
+        </button>
+        <button class="shot reveal" type="button" data-full="assets/screenshots/create-yzp.png" data-title="新建压缩包" data-desc="支持 YZP / ZIP / 7Z / TAR / TAR.GZ，密码同时加密文件名与数据；选择 YZP 时自动禁用分卷。">
+          <span class="shot-media"><img src="assets/screenshots/create-yzp.png" width="840" height="686" loading="lazy" alt="Y压缩 新建压缩包对话框，选择 YZP 格式并设置密码"></span>
+          <span class="shot-cap"><b>新建压缩包</b><span>YZP 格式选项、密码与压缩级别设置</span></span>
+        </button>
+        <button class="shot reveal" type="button" data-full="assets/screenshots/test-result.png" data-title="测试结果" data-desc="逐文件 CRC32 校验；测试结果“完整”表示压缩包未发现错误。">
+          <span class="shot-media"><img src="assets/screenshots/test-result.png" width="624" height="510" loading="lazy" alt="Y压缩 测试结果：YZP 压缩包完整，未发现错误"></span>
+          <span class="shot-cap"><b>测试结果</b><span>YZP 压缩包完整，逐文件 CRC32 校验通过</span></span>
+        </button>
+        <button class="shot reveal" type="button" data-full="assets/screenshots/installer-welcome.png" data-title="内置安装向导" data-desc="安装、修复、卸载向导全部内嵌在单个 EXE 中；首次启动自动释放 7-Zip 24.09。">
+          <span class="shot-media"><img src="assets/screenshots/installer-welcome.png" width="952" height="628" loading="lazy" alt="Y压缩 内置安装向导欢迎页"></span>
+          <span class="shot-cap"><b>内置安装向导</b><span>单文件内嵌安装 / 修复 / 卸载向导</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 横向对比 ===================== -->
+  <section class="section" id="compare">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">横向对比</span>
+          <h2>一张表，看清<em>差别</em></h2>
+        </div>
+        <p class="section-sub">把日常最在意的体验放在一起：界面、广告、专属格式、加密、格式兼容与安装体验。</p>
+      </div>
+      <div class="compare-wrap reveal">
+        <p class="table-hint" aria-hidden="true">← 左右滑动表格查看完整对比 →</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Y压缩 与常见压缩软件对比表，可左右滑动">
+          <table class="compare-table">
+            <caption class="sr-only">Y压缩 与 7-Zip、WinRAR、其他免费工具的功能对比</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="th-feature">对比项</th>
+                <th scope="col" class="th-hero"><span class="th-hero-inner"><span class="logo-mark nano" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-logo-y"></use></svg></span>Y压缩</span><span class="th-tag">本次主角</span></th>
+                <th scope="col" class="th-comp"><b>7-Zip</b><span>传统开源</span></th>
+                <th scope="col" class="th-comp"><b>WinRAR</b><span>付费授权</span></th>
+                <th scope="col" class="th-comp"><b>其他免费工具</b><span>部分含推广</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">现代中文界面</th>
+                <td class="td-hero"><span class="mk ok">✓</span>现代简洁</td>
+                <td>较朴素</td>
+                <td>传统风格</td>
+                <td class="muted">视软件而定</td>
+              </tr>
+              <tr>
+                <th scope="row">无广告 · 不捆绑</th>
+                <td class="td-hero"><span class="mk ok">✓</span>始终干净</td>
+                <td><span class="mk ok dim">✓</span>无广告</td>
+                <td class="warn">需付费授权</td>
+                <td class="bad">部分含推广</td>
+              </tr>
+              <tr>
+                <th scope="row">YZP 专属格式</th>
+                <td class="td-hero"><span class="mk ok">✓</span>仅此一家</td>
+                <td class="bad"><span class="mk no">✕</span>不支持</td>
+                <td class="bad"><span class="mk no">✕</span>不支持</td>
+                <td class="bad"><span class="mk no">✕</span>不支持</td>
+              </tr>
+              <tr>
+                <th scope="row">密码进程内处理</th>
+                <td class="td-hero"><span class="mk ok">✓</span>不传子进程</td>
+                <td class="muted">不适用</td>
+                <td class="muted">不适用</td>
+                <td class="muted">不适用</td>
+              </tr>
+              <tr>
+                <th scope="row">常见格式兼容</th>
+                <td class="td-hero"><span class="mk ok">✓</span>内置 7-Zip 24.09</td>
+                <td><span class="mk ok dim">✓</span>支持</td>
+                <td><span class="mk ok dim">✓</span>支持</td>
+                <td class="muted">视软件而定</td>
+              </tr>
+              <tr>
+                <th scope="row">内置安装 / 修复 / 卸载向导</th>
+                <td class="td-hero"><span class="mk ok">✓</span>单文件全内置</td>
+                <td>官方安装包</td>
+                <td>官方安装包</td>
+                <td class="muted">视软件而定</td>
+              </tr>
+              <tr>
+                <th scope="row">授权与成本</th>
+                <td class="td-hero"><span class="mk ok">✓</span>项目代码 MIT 开源</td>
+                <td>开源免费</td>
+                <td class="warn">付费授权</td>
+                <td class="muted">视软件而定</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-note">注：对比基于公开常见版本的一般特性，具体以各软件实际版本为准；软件名称及商标归其各自所有者。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 宣传片与宣传图 ===================== -->
+  <section class="section" id="media">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">宣传片与宣传图</span>
+          <h2>60 秒，看懂 <em>Y压缩</em></h2>
+        </div>
+        <p class="section-sub">全片由代码生成，不使用人声解说；配乐、音效与动画均由脚本合成。</p>
+      </div>
+
+      <div class="video-grid reveal">
+        <div class="video-copy">
+          <h3>一支无人声解说的产品短片</h3>
+          <p>从痛点开场到 YZP 专属格式、安全加密、真实界面、竞品对比与收尾，60 秒讲清 Y压缩 的不同。</p>
+          <ul class="timeline">
+            <li><span>00:05</span>轻量登场：一个窗口，搞定压缩与解压</li>
+            <li><span>00:15</span>YZP 专属格式：只认 Y压缩</li>
+            <li><span>00:20</span>安全加密：密码不传给 7-Zip 子进程</li>
+            <li><span>00:42</span>横向对比：Y压缩 vs 7-Zip / WinRAR / 其他工具</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-ghost btn-sm" href="assets/video/YCompress-promo-web.mp4" download="YCompress-promo-web.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>下载宣传片（Web 版）</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/YZMC0329/YCompress/releases/download/v1.0.0/YCompress-promo-1080p.mp4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"></use></svg>完整版 1080p（GitHub，84 MB）</a>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls preload="metadata" poster="assets/video/promo-cover.jpg" width="1920" height="1080" playsinline>
+            <source src="assets/video/YCompress-promo-web.mp4" type="video/mp4">
+            您的浏览器不支持 HTML5 视频，<a href="assets/video/YCompress-promo-web.mp4">点此下载宣传片</a>。
+          </video>
+          <div class="video-meta"><span>60 秒</span><span>1080p · 30fps</span><span>Web 优化版 · 约 24 MB</span></div>
+        </div>
+      </div>
+
+      <div class="poster-head reveal">
+        <h3>宣传图下载</h3>
+        <span>横版 4:3（2000×1500）与竖版 3:4（1500×2000），适合公众号、社交平台与产品介绍</span>
+      </div>
+      <div class="poster-grid">
+        <article class="poster-card reveal">
+          <a class="poster-preview" href="assets/posters/poster-4x3.png" target="_blank" rel="noopener" aria-label="查看横版 4:3 宣传图大图">
+            <img src="assets/posters/poster-4x3.jpg" width="2000" height="1500" loading="lazy" alt="Y压缩 横版宣传图（4:3）：真实界面、YZP 专属格式、对比表与功能卡片">
+          </a>
+          <div class="poster-info">
+            <div><b>横版宣传图</b><span>4:3 · 2000×1500</span></div>
+            <div class="poster-actions">
+              <a class="btn btn-ghost btn-xs" href="assets/posters/poster-4x3.png" download="YCompress-poster-4x3.png">PNG</a>
+              <a class="btn btn-ghost btn-xs" href="assets/posters/poster-4x3.jpg" download="YCompress-poster-4x3.jpg">JPG</a>
+            </div>
+          </div>
+        </article>
+        <article class="poster-card reveal">
+          <a class="poster-preview" href="assets/posters/poster-3x4.png" target="_blank" rel="noopener" aria-label="查看竖版 3:4 宣传图大图">
+            <img src="assets/posters/poster-3x4.jpg" width="1500" height="2000" loading="lazy" alt="Y压缩 竖版宣传图（3:4）：文案、真实界面、YZP 横幅、功能卡与对比表">
+          </a>
+          <div class="poster-info">
+            <div><b>竖版宣传图</b><span>3:4 · 1500×2000</span></div>
+            <div class="poster-actions">
+              <a class="btn btn-ghost btn-xs" href="assets/posters/poster-3x4.png" download="YCompress-poster-3x4.png">PNG</a>
+              <a class="btn btn-ghost btn-xs" href="assets/posters/poster-3x4.jpg" download="YCompress-poster-3x4.jpg">JPG</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 下载 ===================== -->
+  <section class="section download-section" id="download">
+    <div class="container">
+      <div class="download-panel reveal">
+        <div class="download-copy">
+          <span class="kicker">立即下载</span>
+          <h2>把 Y压缩 带回家</h2>
+          <p>一个 EXE 完成主程序安装、修复与卸载。站内直链下载，无需网盘、无需注册、不捆绑任何其他软件。</p>
+          <ul class="check-list">
+            <li><span class="tick">✓</span>站内直链下载 · 适合全球与移动网络访问</li>
+            <li><span class="tick">✓</span>公开 SHA-256 校验值，与 GitHub Release 一致</li>
+            <li><span class="tick">✓</span>项目代码 MIT 开源，可自行构建</li>
+          </ul>
+          <div class="alt-links">
+            <a href="https://github.com/YZMC0329/YCompress/releases" target="_blank" rel="noopener">GitHub Releases<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            <a href="https://github.com/YZMC0329/YCompress" target="_blank" rel="noopener">查看源代码<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card-top"><span class="os-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-window"></use></svg>Windows 10 / 11 · x64</span><span class="ver-tag">v1.0.0</span></div>
+          <div class="dl-file">
+            <span class="file-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-box"></use></svg></span>
+            <div><b>YCompress-v1.0.0-win-x64.exe</b><span>约 3.2 MB · 3,200,641 字节 · 主程序 + 内置安装向导</span></div>
+          </div>
+          <a class="btn btn-primary btn-download" href="downloads/YCompress-v1.0.0-win-x64.exe" download="YCompress-v1.0.0-win-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>免费下载 Y压缩.exe</a>
+          <div class="dl-hash">
+            <span class="hash-label">SHA-256</span>
+            <code id="sha256">B17A8A4FC0917A7B9C692DB4EA60640973F73630709352068BEC1D93814ABAFB</code>
+            <button class="copy-btn" type="button" data-copy="B17A8A4FC0917A7B9C692DB4EA60640973F73630709352068BEC1D93814ABAFB" data-label="SHA-256">复制</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-card reveal">
+          <span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-window"></use></svg></span>
+          <h3>系统要求</h3>
+          <ul class="dot-list">
+            <li>Windows 10 1809 及以上 / Windows 11，x64</li>
+            <li>.NET 8 Desktop Runtime（x64）——主程序与安装向导均需要</li>
+            <li>无需单独安装 7-Zip：首次启动自动释放 7-Zip 24.09</li>
+          </ul>
+          <a class="text-link" href="https://dotnet.microsoft.com/download/dotnet/8.0" target="_blank" rel="noopener">下载 .NET 8 Desktop Runtime<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          <div class="code-copy"><code>winget install Microsoft.DotNet.DesktopRuntime.8</code><button class="copy-btn" type="button" data-copy="winget install Microsoft.DotNet.DesktopRuntime.8" data-label="安装命令">复制</button></div>
+        </article>
+        <article class="info-card reveal">
+          <span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-download"></use></svg></span>
+          <h3>三步安装</h3>
+          <ol class="steps">
+            <li><b>下载并运行</b><span>双击 <code>YCompress-v1.0.0-win-x64.exe</code></span></li>
+            <li><b>跟随内置向导</b><span>选择安装位置（默认 <code>D:\Program Files\Y压缩</code> 或“仅为我安装”的 <code>D:\YCompress</code>）</span></li>
+            <li><b>完成并启动</b><span>可勾选桌面快捷方式与右键菜单；全部操作都在向导内完成</span></li>
+          </ol>
+        </article>
+        <article class="info-card reveal">
+          <span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-shield"></use></svg></span>
+          <h3>校验与卸载</h3>
+          <p>下载后可在 PowerShell 中校验文件：</p>
+          <div class="code-copy"><code>Get-FileHash .\YCompress-v1.0.0-win-x64.exe -Algorithm SHA256</code><button class="copy-btn" type="button" data-copy="Get-FileHash .\YCompress-v1.0.0-win-x64.exe -Algorithm SHA256" data-label="校验命令">复制</button></div>
+          <p>卸载可运行开始菜单“卸载 Y压缩”或安装目录下的 <code>uninstall.exe</code>；默认同时清理快捷方式、右键菜单、卸载信息以及设置、日志与引擎缓存。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 常见问题 ===================== -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">常见问题</span>
+          <h2>你可能想知道的<em>几件事</em></h2>
+        </div>
+        <p class="section-sub">没找到答案？欢迎到 GitHub Issues 反馈。</p>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>YZP 是什么？7-Zip 或 WinRAR 能打开吗？<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"></use></svg></span></summary>
+          <div class="faq-body"><p>不能。YZP 是 Y压缩 自有的专有格式，只有 Y压缩 能压缩和解压；7-Zip、WinRAR 等第三方工具无法识别，即使把扩展名改成 .zip 或 .7z 也一样。YZP 以文件头魔数 <code>YZPACK</code> 识别，内部使用 Brotli 压缩、可选 AES-256 加密与逐文件 CRC32 校验。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Y压缩 免费吗？有广告或捆绑吗？<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"></use></svg></span></summary>
+          <div class="faq-body"><p>免费且开源：项目代码以 MIT License 发布。没有广告、弹窗、捆绑安装，也不会上传你的文件。内嵌的 7-Zip 24.09 遵循其各自许可，详见仓库中的第三方许可说明。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>为什么需要 .NET 8 Desktop Runtime？没装怎么办？<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"></use></svg></span></summary>
+          <div class="faq-body"><p>Y压缩 使用 .NET 8 + WPF 编写，因此框架依赖版单文件需要系统已安装 .NET 8 Desktop Runtime（x64）。可从微软官网下载，或在 PowerShell 中执行 <code>winget install Microsoft.DotNet.DesktopRuntime.8</code> 安装。首次安装前请先装好运行时。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>支持哪些压缩格式？<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"></use></svg></span></summary>
+          <div class="faq-body"><p><b>解压：</b>YZP、ZIP、7Z、RAR / RAR5、TAR、TAR.GZ / TGZ、TAR.BZ2、TAR.XZ、GZ、XZ、BZ2、ISO、CAB。<b>创建：</b>YZP、ZIP、7Z、TAR、TAR.GZ。RAR、ISO、CAB 仅支持解压，不提供创建。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>忘记 YZP 密码怎么办？YZP 支持分卷吗？<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"></use></svg></span></summary>
+          <div class="faq-body"><p>密码遗失后无法恢复：YZP 密码同时加密文件名、目录与内容，没有后门或恢复密钥。YZP v1 不支持分卷（<code>-v</code> 对 .yzp 无效），也不支持追加到已有压缩包。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>有命令行或静默安装吗？<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"></use></svg></span></summary>
+          <div class="faq-body"><p>有。命令行支持 <code>-silent -a / -x / -t</code>、<code>-p -</code> 从标准输入读取密码以及明确返回码（0 成功，1 一般错误，2 参数错误，3 密码错误，4 格式不支持，5 空间不足）。安装程序支持 <code>--silent</code>、<code>--allusers</code> / <code>--currentuser</code>、<code>--dir=&lt;目录&gt;</code>、<code>--desktop=0|1</code>、<code>--contextmenu=0|1</code>、<code>--launch=0|1</code>。完整示例见 GitHub 仓库 README。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>如何卸载？数据保存在哪里？<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"></use></svg></span></summary>
+          <div class="faq-body"><p>运行开始菜单“卸载 Y压缩”或安装目录下的 <code>uninstall.exe</code> 即可打开内置卸载向导；默认同时清理设置、日志与 7-Zip 引擎缓存（<code>D:\YCompressData</code>，可用 <code>--deletedata=0</code> 保留）。运行数据位于 <code>D:\YCompressData</code>（没有可用非系统盘时回退到 <code>%LOCALAPPDATA%\YCompress</code>），日志保留 7 天并自动脱敏密码。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>站内安装包与 GitHub Release 是同一个文件吗？<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"></use></svg></span></summary>
+          <div class="faq-body"><p>是同一个文件。站内直链 <code>YCompress-v1.0.0-win-x64.exe</code> 与 GitHub Release 资源内容完全一致，SHA-256 均为 <code>B17A8A4FC0917A7B9C692DB4EA60640973F73630709352068BEC1D93814ABAFB</code>。站内直链放在 Cloudflare 上，访问更稳定；源码与构建工作流在 GitHub 公开。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="Y压缩 首页">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-logo-y"></use></svg></span>
+        <span class="brand-name">Y压缩</span>
+      </a>
+      <p>轻量、无广告、不捆绑的 Windows 压缩 / 解压工具，内置 YZP 专属格式与 7-Zip 24.09。</p>
+      <div class="footer-badges"><span>MIT License</span><span>v1.0.0</span><span>Windows x64</span></div>
+    </div>
+    <div class="footer-col">
+      <h4>产品</h4>
+      <a href="#features">功能特色</a>
+      <a href="#yzp">YZP 专属格式</a>
+      <a href="#compare">横向对比</a>
+      <a href="#media">宣传片与宣传图</a>
+    </div>
+    <div class="footer-col">
+      <h4>下载</h4>
+      <a href="downloads/YCompress-v1.0.0-win-x64.exe" download>Windows x64 版</a>
+      <a href="https://github.com/YZMC0329/YCompress/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      <a href="https://github.com/YZMC0329/YCompress/releases/download/v1.0.0/YCompress-v1.0.0-win-x64.exe" target="_blank" rel="noopener">备用下载（GitHub）</a>
+      <a href="#download">校验值与系统要求</a>
+    </div>
+    <div class="footer-col">
+      <h4>资源</h4>
+      <a href="https://github.com/YZMC0329/YCompress" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/YZMC0329/YCompress/blob/main/README.md" target="_blank" rel="noopener">使用说明</a>
+      <a href="https://github.com/YZMC0329/YCompress/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">第三方许可</a>
+      <a href="https://github.com/YZMC0329/YCompress/issues" target="_blank" rel="noopener">问题反馈</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Y压缩 · 项目代码以 MIT License 开源</span>
+    <span>软件名称与商标归其各自所有者；内嵌 7-Zip 24.09 遵循其各自许可。</span>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="查看大图">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭大图"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+  <div class="lightbox-cap"><b id="lightboxTitle"></b><span id="lightboxDesc"></span></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
