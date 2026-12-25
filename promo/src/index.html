@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Y压缩 · 宣传片</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-y" viewBox="0 0 64 64">
+    <path d="M16 15 L32 34 L48 15 M32 34 V50" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ico-lock" viewBox="0 0 24 24">
+    <rect x="5" y="10.5" width="14" height="9.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M8.5 10.5 V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div id="stage">
+  <!-- ===================== 背景 ===================== -->
+  <div id="bg">
+    <div class="bg-glow bg-glow-a" id="glowA"></div>
+    <div class="bg-glow bg-glow-b" id="glowB"></div>
+    <div class="bg-grid"></div>
+    <canvas id="bgCanvas" width="1920" height="1080"></canvas>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- ===================== HUD ===================== -->
+  <div id="hud">
+    <div class="hud-brand">
+      <div class="logo-mark"><svg viewBox="0 0 64 64"><use href="#logo-y"></use></svg></div>
+      <span>Y压缩</span>
+    </div>
+    <div class="hud-chapter">
+      <span id="hudNum">01</span><span class="hud-sep"></span><span id="hudName">轻量登场</span>
+    </div>
+  </div>
+
+  <!-- ===================== 00 开场 Hook ===================== -->
+  <section id="s0" class="scene">
+    <div class="s0-pain" id="s0pain">
+      <div class="pain-kicker" id="s0kicker">你只是想把文件压小一点</div>
+      <div class="pain-row">
+        <div class="pain-chip" data-i="0"><span class="pain-ico">!</span>弹窗广告</div>
+        <div class="pain-chip" data-i="1"><span class="pain-ico">!</span>捆绑安装</div>
+        <div class="pain-chip" data-i="2"><span class="pain-ico">!</span>付费提醒</div>
+        <div class="pain-slash" id="s0slash"></div>
+      </div>
+      <div class="pain-note" id="s0note">而有些软件，总想给你更多。</div>
+    </div>
+
+    <div class="s0-brand" id="s0brand">
+      <div class="s0-halo" id="s0halo"></div>
+      <div class="s0-ring r1"></div>
+      <div class="s0-ring r2"></div>
+      <div class="logo-mark hero-logo" id="s0logo"><svg viewBox="0 0 64 64"><use href="#logo-y"></use></svg></div>
+      <h1 class="s0-title" id="s0title">Y压缩</h1>
+      <div class="s0-tagline" id="s0tag"><span>轻量</span><i></i><span>无广告</span><i></i><span>不捆绑</span></div>
+      <div class="s0-pill" id="s0pill"><span class="dot"></span>Windows x64 · 全新 YZP 专属格式</div>
+    </div>
+  </section>
+
+  <!-- ===================== 01 轻量登场 ===================== -->
+  <section id="s1" class="scene">
+    <div class="s1-grid">
+      <div class="s1-copy">
+        <div class="eyebrow" id="s1eyebrow"><span class="eyebrow-line"></span>为 Windows 打造的现代压缩工具</div>
+        <h2 class="h1" id="s1title">
+          <span class="line"><span class="line-in" id="s1line1">一个窗口</span></span>
+          <span class="line"><span class="line-in" id="s1line2">搞定<em>压缩与解压</em></span></span>
+        </h2>
+        <p class="lead" id="s1lead">轻量、无广告、不捆绑。熟悉的拖拽与右键，<br>配上全新的 <b>YZP 专属格式</b>。</p>
+        <div class="pill-grid" id="s1pills">
+          <div class="feat-pill"><span class="pill-dot"></span>拖拽即用</div>
+          <div class="feat-pill"><span class="pill-dot"></span>右键菜单</div>
+          <div class="feat-pill"><span class="pill-dot"></span>AES-256 加密</div>
+          <div class="feat-pill"><span class="pill-dot"></span>分卷压缩</div>
+          <div class="feat-pill"><span class="pill-dot"></span>深色 / 浅色主题</div>
+          <div class="feat-pill"><span class="pill-dot"></span>命令行 · 静默模式</div>
+        </div>
+        <div class="format-block" id="s1formats">
+          <div class="format-label">支持解压</div>
+          <div class="format-pills">
+            <span class="fmt yzp">YZP</span><span class="fmt">ZIP</span><span class="fmt">7Z</span><span class="fmt">RAR</span><span class="fmt">TAR</span><span class="fmt">GZ</span><span class="fmt">XZ</span><span class="fmt">BZ2</span><span class="fmt">ISO</span><span class="fmt">CAB</span>
+          </div>
+          <div class="format-note">创建格式：YZP · ZIP · 7Z · TAR · TAR.GZ</div>
+        </div>
+      </div>
+
+      <div class="s1-visual" id="s1visual">
+        <div class="window-glow" id="s1glow"></div>
+        <div class="app-window main-window" id="s1window">
+          <div class="win-titlebar">
+            <div class="win-brand"><div class="logo-mark tiny"><svg viewBox="0 0 64 64"><use href="#logo-y"></use></svg></div><span class="win-title">项目资料.yzp - Y压缩</span></div>
+            <div class="win-controls"><span class="wc-min"></span><span class="wc-max"></span><span class="wc-close"></span></div>
+          </div>
+          <div class="img-wrap">
+            <img src="assets/ui-main-yzp.png" alt="Y压缩主界面">
+            <div class="sheen" id="s1sheen"></div>
+          </div>
+        </div>
+        <div class="callout callout-a" id="s1calloutA"><span class="callout-live"></span>YZP 格式 · 加密状态 · CRC 一屏可见</div>
+        <div class="callout callout-b" id="s1calloutB"><span class="callout-check">✓</span>拖入 → 选择 → 解压，三步完成</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 YZP 专属格式 ===================== -->
+  <section id="s2" class="scene">
+    <!-- 2a 排他性 -->
+    <div class="beat" id="s2a">
+      <div class="s2a-wrap">
+        <div class="s2a-left">
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
+          <div class="orbit-dot od1"></div>
+          <div class="orbit-dot od2"></div>
+          <div class="float-tag tag-magic" id="s2tag1">魔数 <code>YZPACK</code></div>
+          <div class="float-tag tag-brotli" id="s2tag2"><span class="tag-dot"></span>Brotli 压缩</div>
+          <div class="yzp-card" id="s2card">
+            <div class="yzp-card-head"><span class="file-dot"></span><span>项目资料.yzp</span></div>
+            <div class="yzp-lock"><svg viewBox="0 0 24 24"><use href="#ico-lock"></use></svg></div>
+            <div class="yzp-big">YZP</div>
+            <div class="yzp-meta"><span>YZPACK · v1</span><span>AES-256</span></div>
+            <div class="yzp-sheen"></div>
+          </div>
+        </div>
+        <div class="s2a-right">
+          <div class="eyebrow" id="s2aEyebrow"><span class="eyebrow-line"></span>Y压缩专属格式</div>
+          <h2 class="h1 xl" id="s2aTitle">
+            <span class="line"><span class="line-in" id="s2aLine1">只认 <em>YZP</em></span></span>
+          </h2>
+          <p class="lead" id="s2aLead">不是 ZIP，也不是 7Z。YZP 是 Y压缩 自有的压缩格式——<br><b>只有 Y压缩 能压缩、能解压</b>。</p>
+          <div class="open-rows" id="s2rows">
+            <div class="open-row bad" data-i="0"><span class="row-name">7-Zip</span><span class="row-status"><i>×</i>无法识别</span></div>
+            <div class="open-row bad" data-i="1"><span class="row-name">WinRAR</span><span class="row-status"><i>×</i>无法识别</span></div>
+            <div class="open-row bad" data-i="2"><span class="row-name">其他解压工具</span><span class="row-status"><i>×</i>无法识别</span></div>
+            <div class="open-row good" data-i="3"><span class="row-name"><span class="logo-mark micro"><svg viewBox="0 0 64 64"><use href="#logo-y"></use></svg></span>Y压缩</span><span class="row-status"><i>✓</i>打开成功</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2b 安全加密 -->
+    <div class="beat" id="s2b">
+      <div class="s2b-wrap">
+        <div class="s2b-visual">
+          <div class="window-glow green"></div>
+          <div class="app-window create-window" id="s2bWin">
+            <div class="win-titlebar">
+              <div class="win-brand"><div class="logo-mark tiny"><svg viewBox="0 0 64 64"><use href="#logo-y"></use></svg></div><span class="win-title">新建压缩包</span></div>
+              <div class="win-controls"><span class="wc-min"></span><span class="wc-max"></span><span class="wc-close"></span></div>
+            </div>
+            <div class="img-wrap"><img src="assets/ui-create-yzp.png" alt="新建 YZP 压缩包"></div>
+          </div>
+          <div class="lock-float" id="s2bLock"><svg viewBox="0 0 24 24"><use href="#ico-lock"></use></svg></div>
+          <div class="s2b-tags" id="s2bTags">
+            <span class="mini-tag"><i>✓</i>YZP 格式</span>
+            <span class="mini-tag"><i>✓</i>文件名与数据同时加密</span>
+            <span class="mini-tag"><i>✓</i>不分卷更专注</span>
+          </div>
+        </div>
+        <div class="s2b-copy">
+          <div class="eyebrow" id="s2bEyebrow"><span class="eyebrow-line"></span>安全加密</div>
+          <h2 class="h1 mid2" id="s2bTitle">
+            <span class="line"><span class="line-in" id="s2bLine1">密码，只留在</span></span>
+            <span class="line"><span class="line-in" id="s2bLine2"><em>Y压缩</em> 里</span></span>
+          </h2>
+          <p class="lead compact" id="s2bLead">可选密码同时加密文件名、目录与文件内容；<br>全程在进程内完成，<b>不传给 7-Zip 子进程</b>。</p>
+          <div class="crypto-list" id="s2bCrypto">
+            <div class="crypto-item"><div class="crypto-ico">K</div><div><div class="crypto-t">PBKDF2-HMAC-SHA256</div><div class="crypto-s">210,000 次迭代派生密钥</div></div></div>
+            <div class="crypto-item"><div class="crypto-ico">G</div><div><div class="crypto-t">AES-256-GCM 目录加密</div><div class="crypto-s">文件名与目录信息一并保护</div></div></div>
+            <div class="crypto-item"><div class="crypto-ico">H</div><div><div class="crypto-t">AES-256-CBC + HMAC-SHA256</div><div class="crypto-s">先校验完整性，再解密文件</div></div></div>
+            <div class="crypto-item"><div class="crypto-ico">✓</div><div><div class="crypto-t">逐文件 CRC32 校验</div><div class="crypto-s">密码错误立即拒绝，不写出明文</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2c 完整可验证 / CLI -->
+    <div class="beat" id="s2c">
+      <div class="s2c-wrap">
+        <div class="s2c-copy">
+          <div class="eyebrow" id="s2cEyebrow"><span class="eyebrow-line"></span>完整可验证 · 命令行也好用</div>
+          <h2 class="h1 mid2" id="s2cTitle">
+            <span class="line"><span class="line-in" id="s2cLine1">压得放心</span></span>
+            <span class="line"><span class="line-in" id="s2cLine2">也<em>测得明白</em></span></span>
+          </h2>
+          <p class="lead compact" id="s2cLead">逐文件 CRC32 校验，损坏条目直接列出；<br>支持静默模式与 <code>-p -</code> 管道密码，自动化脚本同样顺手。</p>
+          <div class="cli-window" id="s2cliWindow">
+            <div class="cli-head"><i></i><i></i><i></i><span>终端 · Y压缩 CLI</span></div>
+            <div class="cli-body">
+              <div class="cli-line"><span class="prompt">PS&gt;</span> <span id="s2cliCmd1"></span><span class="cli-caret" id="s2cliCaret">▋</span></div>
+              <div class="cli-line out" id="s2cliO1"><span class="ok">✓</span> YZP 压缩包创建完成</div>
+              <div class="cli-line"><span class="prompt">PS&gt;</span> <span id="s2cliCmd2"></span></div>
+              <div class="cli-line out" id="s2cliO2"><span class="ok">✓</span> YZP 压缩包完整，未发现错误。</div>
+            </div>
+          </div>
+        </div>
+        <div class="s2c-visual">
+          <div class="window-glow green"></div>
+          <div class="app-window result-window" id="s2resultWin">
+            <div class="win-titlebar">
+              <div class="win-brand"><div class="logo-mark tiny"><svg viewBox="0 0 64 64"><use href="#logo-y"></use></svg></div><span class="win-title">操作结果</span></div>
+              <div class="win-controls"><span class="wc-close"></span></div>
+            </div>
+            <img src="assets/ui-test-result.png" alt="YZP 测试结果">
+          </div>
+          <div class="seal-badge" id="s2seal">
+            <div class="seal-ring"></div>
+            <div class="seal-core"><b>完整</b><span>CRC32 全部通过</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 细节体验 Bento ===================== -->
+  <section id="s3" class="scene">
+    <div class="s3-head">
+      <div>
+        <div class="eyebrow" id="s3eyebrow"><span class="eyebrow-line"></span>不止 YZP</div>
+        <h2 class="h1 mid" id="s3title">细节，也都<em>安排好了</em></h2>
+      </div>
+      <p class="s3-sub" id="s3sub">从打开到安装，每一处都为日常使用打磨。</p>
+    </div>
+    <div class="bento" id="s3bento">
+      <article class="bcard" data-card="0">
+        <div class="bcard-top"><div class="bico">▤</div><span class="bnum">01</span></div>
+        <h3>全格式，一个就够</h3>
+        <p>解压 YZP / ZIP / 7Z / RAR / TAR / GZ / XZ / BZ2 / ISO / CAB，日常格式几乎全覆盖。</p>
+        <div class="fmt-cloud">
+          <span class="fchip hot">YZP</span><span class="fchip">ZIP</span><span class="fchip">7Z</span><span class="fchip">RAR</span><span class="fchip">TAR</span><span class="fchip">GZ</span><span class="fchip">XZ</span><span class="fchip">BZ2</span><span class="fchip">ISO</span><span class="fchip">CAB</span>
+        </div>
+        <div class="bnote">创建：YZP · ZIP · 7Z · TAR · TAR.GZ</div>
+      </article>
+
+      <article class="bcard" data-card="1">
+        <div class="bcard-top"><div class="bico">⛨</div><span class="bnum">02</span></div>
+        <h3>解压，也守住边界</h3>
+        <p>路径穿越、绝对路径、保留文件名等不安全条目会被拦截；损坏条目跳过并列出，其余文件继续还原。</p>
+        <div class="safe-demo">
+          <div class="safe-row bad"><code>..\..\Windows\system32</code><span>已拦截</span></div>
+          <div class="safe-row ok"><code>项目资料\设计稿\首页.png</code><span>安全解压</span></div>
+        </div>
+      </article>
+
+      <article class="bcard" data-card="2">
+        <div class="bcard-top"><div class="bico">▶_</div><span class="bnum">03</span></div>
+        <h3>命令行，也很顺手</h3>
+        <p>静默模式、<code>-p -</code> 管道密码、清晰返回码，批量与自动化都能接上。</p>
+        <div class="mini-cli">
+          <div><span class="c-cyan">&gt;</span> Y压缩.exe -silent -x 项目资料.yzp -p -</div>
+          <div class="mini-out"><span class="c-green">✓</span> 解压完成，退出码 0</div>
+          <div><span class="c-cyan">&gt;</span> Y压缩.exe -silent -t 项目资料.yzp -p -</div>
+        </div>
+      </article>
+
+      <article class="bcard wide" data-card="3">
+        <div class="b4-copy">
+          <div class="bcard-top"><div class="bico">◆</div><span class="bnum">04</span></div>
+          <h3>一个 EXE，装好一切</h3>
+          <p>约 3.2 MB 的单文件，内嵌安装、修复、卸载向导；首次启动自动释放 7-Zip 24.09，不依赖外部安装包。</p>
+          <div class="exe-pills"><span>单文件</span><span>内置安装向导</span><span>自动释放 7-Zip</span></div>
+        </div>
+        <div class="b4-shot">
+          <div class="mini-window">
+            <div class="win-titlebar slim"><span class="win-title">Y压缩 安装程序</span><span class="win-dots">● ● ●</span></div>
+            <img src="assets/ui-installer-welcome.png" alt="Y压缩内置安装向导">
+          </div>
+        </div>
+      </article>
+
+      <article class="bcard" data-card="4">
+        <div class="bcard-top"><div class="bico">◐</div><span class="bnum">05</span></div>
+        <h3>现代界面，处处顺手</h3>
+        <p>深色 / 浅色主题、拖拽打开、右键菜单、单实例转交文件，Windows 10 / 11 都从容。</p>
+        <div class="theme-demo">
+          <div class="theme-half dark"><span>深色</span></div>
+          <div class="theme-half light"><span>浅色</span></div>
+          <div class="theme-toggle" id="s3toggle"></div>
+        </div>
+        <div class="bnote">Windows 10 1809+ / 11 x64 · 需 .NET 8 Desktop Runtime</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 04 横向对比 ===================== -->
+  <section id="s4" class="scene">
+    <div class="s4-head">
+      <div>
+        <div class="eyebrow" id="s4eyebrow"><span class="eyebrow-line"></span>横向对比</div>
+        <h2 class="h1 mid" id="s4title">一张表，看清<em>差别</em></h2>
+      </div>
+      <p class="s4-sub" id="s4sub">把日常最在意的体验放在一起：<br>界面、广告、专属格式、加密与安装。</p>
+    </div>
+
+    <div class="cmp-table" id="s4table">
+      <div class="cmp-row cmp-head" data-row="-1">
+        <div class="cmp-cell feature">对比项</div>
+        <div class="cmp-cell hero hero-head">
+          <div class="cmp-hero-head"><span class="logo-mark nano"><svg viewBox="0 0 64 64"><use href="#logo-y"></use></svg></span><span>Y压缩</span></div>
+          <span class="cmp-hero-tag">本次主角</span>
+        </div>
+        <div class="cmp-cell comp"><div class="comp-name">7-Zip</div><div class="comp-sub">传统开源</div></div>
+        <div class="cmp-cell comp"><div class="comp-name">WinRAR</div><div class="comp-sub">付费授权</div></div>
+        <div class="cmp-cell comp"><div class="comp-name">其他免费工具</div><div class="comp-sub">部分含推广</div></div>
+      </div>
+
+      <div class="cmp-row" data-row="0">
+        <div class="cmp-cell feature">现代中文界面</div>
+        <div class="cmp-cell hero"><div class="val"><span class="mk ok">✓</span>现代简洁</div></div>
+        <div class="cmp-cell comp"><div class="val">较朴素</div></div>
+        <div class="cmp-cell comp"><div class="val">传统风格</div></div>
+        <div class="cmp-cell comp"><div class="val muted">视软件而定</div></div>
+      </div>
+      <div class="cmp-row" data-row="1">
+        <div class="cmp-cell feature">无广告 · 不捆绑</div>
+        <div class="cmp-cell hero"><div class="val"><span class="mk ok">✓</span>始终干净</div></div>
+        <div class="cmp-cell comp"><div class="val"><span class="mk ok dim">✓</span>无广告</div></div>
+        <div class="cmp-cell comp"><div class="val warn">需付费授权</div></div>
+        <div class="cmp-cell comp"><div class="val bad">部分含广告或推广</div></div>
+      </div>
+      <div class="cmp-row" data-row="2">
+        <div class="cmp-cell feature">YZP 专属格式</div>
+        <div class="cmp-cell hero"><div class="val"><span class="mk ok">✓</span>仅本软件可读写</div></div>
+        <div class="cmp-cell comp"><div class="val bad"><span class="mk no">✕</span>不支持</div></div>
+        <div class="cmp-cell comp"><div class="val bad"><span class="mk no">✕</span>不支持</div></div>
+        <div class="cmp-cell comp"><div class="val bad"><span class="mk no">✕</span>不支持</div></div>
+      </div>
+      <div class="cmp-row" data-row="3">
+        <div class="cmp-cell feature">密码全程应用内处理</div>
+        <div class="cmp-cell hero"><div class="val"><span class="mk ok">✓</span>不传给子进程</div></div>
+        <div class="cmp-cell comp"><div class="val muted">不适用</div></div>
+        <div class="cmp-cell comp"><div class="val muted">不适用</div></div>
+        <div class="cmp-cell comp"><div class="val muted">不适用</div></div>
+      </div>
+      <div class="cmp-row" data-row="4">
+        <div class="cmp-cell feature">常见格式兼容</div>
+        <div class="cmp-cell hero"><div class="val"><span class="mk ok">✓</span>内置 7-Zip 24.09</div></div>
+        <div class="cmp-cell comp"><div class="val"><span class="mk ok dim">✓</span>支持</div></div>
+        <div class="cmp-cell comp"><div class="val"><span class="mk ok dim">✓</span>支持</div></div>
+        <div class="cmp-cell comp"><div class="val muted">视软件而定</div></div>
+      </div>
+      <div class="cmp-row" data-row="5">
+        <div class="cmp-cell feature">内置安装 / 修复 / 卸载向导</div>
+        <div class="cmp-cell hero"><div class="val"><span class="mk ok">✓</span>单文件全内置</div></div>
+        <div class="cmp-cell comp"><div class="val">官方安装包</div></div>
+        <div class="cmp-cell comp"><div class="val">官方安装包</div></div>
+        <div class="cmp-cell comp"><div class="val muted">视软件而定</div></div>
+      </div>
+      <div class="cmp-row" data-row="6">
+        <div class="cmp-cell feature">授权与成本</div>
+        <div class="cmp-cell hero"><div class="val"><span class="mk ok">✓</span>项目代码 MIT 开源</div></div>
+        <div class="cmp-cell comp"><div class="val">开源免费</div></div>
+        <div class="cmp-cell comp"><div class="val warn">付费授权</div></div>
+        <div class="cmp-cell comp"><div class="val muted">视软件而定</div></div>
+      </div>
+    </div>
+
+    <div class="cmp-summary" id="s4summary">
+      <div class="sum-pill"><i>✓</i>专属格式</div>
+      <div class="sum-pill"><i>✓</i>无广告 · 不捆绑</div>
+      <div class="sum-pill"><i>✓</i>现代使用体验</div>
+      <div class="sum-pill"><i>✓</i>单文件一体安装</div>
+    </div>
+    <div class="cmp-foot" id="s4foot">注：对比基于公开常见版本的一般特性，具体以各软件实际版本为准；软件名称及商标归其各自所有者。</div>
+  </section>
+
+  <!-- ===================== 05 Closing ===================== -->
+  <section id="s5" class="scene">
+    <div class="s5-glow" id="s5glow"></div>
+    <div class="s5-ring r1" id="s5ring1"></div>
+    <div class="s5-ring r2" id="s5ring2"></div>
+    <div class="s5-ring r3" id="s5ring3"></div>
+    <div class="s5-inner">
+      <div class="logo-mark closing-logo" id="s5logo"><svg viewBox="0 0 64 64"><use href="#logo-y"></use></svg></div>
+      <h2 class="s5-title" id="s5title">Y压缩</h2>
+      <div class="s5-tagline" id="s5tag">让压缩回归简单</div>
+      <div class="s5-chips" id="s5chips">
+        <div class="s5-chip"><span class="pill-dot"></span>YZP 专属格式</div>
+        <div class="s5-chip"><span class="pill-dot"></span>全格式兼容</div>
+        <div class="s5-chip"><span class="pill-dot"></span>AES-256 加密</div>
+        <div class="s5-chip"><span class="pill-dot"></span>单文件一体安装</div>
+      </div>
+      <div class="s5-exe" id="s5exe">
+        <div class="exe-ico">EXE</div>
+        <div class="exe-copy"><b>Y压缩.exe</b><span>约 3.2 MB · Windows 10 1809+ / 11 x64 · 需要 .NET 8 Desktop Runtime（x64）</span></div>
+      </div>
+      <div class="s5-fine" id="s5fine">内嵌 7-Zip 24.09，遵循其各自许可；其他软件名称仅用于功能对比，商标归其各自所有者。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 过场 / 进度 / 淡入淡出 ===================== -->
+  <div id="sweep"></div>
+  <div id="progress"><div id="progressFill"></div></div>
+  <div id="blackout"></div>
+</div>
+<script src="timeline.js"></script>
+</body>
+</html>

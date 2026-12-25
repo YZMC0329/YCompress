@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>YCompress</AssemblyName>
+    <RootNamespace>YCompress</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Product>Y压缩</Product>
+    <AssemblyTitle>Y压缩</AssemblyTitle>
+    <Company>YCompress</Company>
+    <Description>轻量、无广告、不捆绑的 Windows 压缩解压工具</Description>
+    <Copyright>Copyright © 2026 YCompress</Copyright>
+    <NeutralLanguage>zh-CN</NeutralLanguage>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="Setup\SetupUI.xaml" />
+    <EmbeddedResource Include="Setup\SetupUI.xaml" LogicalName="YCompress.Assets.SetupUI.xaml" />
+    <EmbeddedResource Include="Assets\7z.exe" LogicalName="YCompress.Assets.7z.exe" />
+    <EmbeddedResource Include="Assets\7z.dll" LogicalName="YCompress.Assets.7z.dll" />
+    <EmbeddedResource Include="Assets\7-Zip-License.txt" LogicalName="YCompress.Assets.7-Zip-License.txt" />
+    <EmbeddedResource Include="Assets\readme.txt" LogicalName="YCompress.Assets.readme.txt" />
+    <EmbeddedResource Include="Assets\installer-license.txt" LogicalName="YCompress.Assets.installer-license.txt" />
+    <EmbeddedResource Include="Assets\app.ico" LogicalName="YCompress.Assets.app.ico" />
+  </ItemGroup>
+
+</Project>

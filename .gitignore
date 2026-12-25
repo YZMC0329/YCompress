@@ -1,0 +1,22 @@
+# 构建产物
+bin/
+obj/
+dist/
+promo/build/
+promo/*.mp4
+tools/_downloads/
+*.user
+*.suo
+*.nupkg
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# 临时与日志
+*.log
+*.tmp
+test-*/
+test-*
+tools/shots/

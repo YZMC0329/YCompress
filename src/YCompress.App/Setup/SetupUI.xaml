@@ -1,0 +1,1076 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Name="RootBorder"
+        Margin="16"
+        CornerRadius="16"
+        Background="#0B1220">
+    <Border.Effect>
+        <DropShadowEffect BlurRadius="28" ShadowDepth="0" Opacity="0.62" Color="#000000" />
+    </Border.Effect>
+
+    <Border.Resources>
+        <!-- 基础颜色 -->
+        <SolidColorBrush x:Key="ClrBg" Color="#0B1220" />
+        <SolidColorBrush x:Key="ClrMain" Color="#0F1726" />
+        <SolidColorBrush x:Key="ClrCard" Color="#121D2F" />
+        <SolidColorBrush x:Key="ClrCardBorder" Color="#22324A" />
+        <SolidColorBrush x:Key="ClrAccent" Color="#2563EB" />
+        <SolidColorBrush x:Key="ClrAccentLight" Color="#60A5FA" />
+        <SolidColorBrush x:Key="ClrText" Color="#F8FAFC" />
+        <SolidColorBrush x:Key="ClrText2" Color="#CBD5E1" />
+        <SolidColorBrush x:Key="ClrMuted" Color="#94A3B8" />
+        <SolidColorBrush x:Key="ClrDim" Color="#64748B" />
+        <SolidColorBrush x:Key="ClrSuccess" Color="#10B981" />
+        <SolidColorBrush x:Key="ClrDanger" Color="#EF4444" />
+        <SolidColorBrush x:Key="ClrWarning" Color="#F59E0B" />
+
+        <!-- 文本 -->
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{StaticResource ClrText}" />
+            <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+        </Style>
+
+        <Style x:Key="PageTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="26" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource ClrText}" />
+        </Style>
+
+        <Style x:Key="PageSubtitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{StaticResource ClrMuted}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineHeight" Value="20" />
+        </Style>
+
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{StaticResource ClrMuted}" />
+        </Style>
+
+        <Style x:Key="Tiny" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{StaticResource ClrDim}" />
+        </Style>
+
+        <Style x:Key="Glyph" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+        </Style>
+
+        <!-- 按钮模板 -->
+        <ControlTemplate x:Key="BtnTemplate" TargetType="Button">
+            <Border x:Name="Bd"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="9"
+                    SnapsToDevicePixels="True">
+                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                  RecognizesAccessKey="True" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.42" />
+                    <Setter Property="Cursor" Value="Arrow" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="MinWidth" Value="112" />
+            <Setter Property="Padding" Value="22,0" />
+            <Setter Property="Background" Value="{StaticResource ClrAccent}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template" Value="{StaticResource BtnTemplate}" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3B82F6" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#1D4ED8" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="MinWidth" Value="96" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="Background" Value="#16243A" />
+            <Setter Property="Foreground" Value="#E2E8F0" />
+            <Setter Property="BorderBrush" Value="#2A3D59" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template" Value="{StaticResource BtnTemplate}" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1D3050" />
+                    <Setter Property="BorderBrush" Value="#3B82F6" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#142339" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="GhostButton" TargetType="Button">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="MinWidth" Value="84" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource ClrMuted}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template" Value="{StaticResource BtnTemplate}" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#16243A" />
+                    <Setter Property="Foreground" Value="{StaticResource ClrText}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#DC2626" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#EF4444" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#B91C1C" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="LinkButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#60A5FA" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="2,0" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#93C5FD" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="IconBtn" TargetType="Button">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource ClrMuted}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1E293B" />
+                                <Setter Property="Foreground" Value="{StaticResource ClrText}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CloseBtn" TargetType="Button" BasedOn="{StaticResource IconBtn}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#E81123" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.35" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 输入框 -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Background" Value="#0A1322" />
+            <Setter Property="Foreground" Value="{StaticResource ClrText}" />
+            <Setter Property="BorderBrush" Value="#273A56" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="CaretBrush" Value="White" />
+            <Setter Property="SelectionBrush" Value="{StaticResource ClrAccent}" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center" HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3B82F6" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 卡片式复选框 -->
+        <Style x:Key="OptionCard" TargetType="CheckBox">
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{StaticResource ClrText}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="Card" Background="#121D2F" BorderBrush="#22324A" BorderThickness="1"
+                                CornerRadius="12" Padding="14,11">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="Box" Width="20" Height="20" CornerRadius="6"
+                                        Background="#0B1423" BorderBrush="#3A4E6E" BorderThickness="1.5"
+                                        VerticalAlignment="Top" Margin="0,2,12,0">
+                                    <TextBlock x:Name="CheckGlyph" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets"
+                                               FontSize="11" Foreground="White" HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" Visibility="Collapsed" />
+                                </Border>
+                                <ContentPresenter Grid.Column="1" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card" Property="Background" Value="#13243F" />
+                                <Setter TargetName="Card" Property="BorderBrush" Value="#3B82F6" />
+                                <Setter TargetName="Box" Property="Background" Value="#2563EB" />
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#2563EB" />
+                                <Setter TargetName="CheckGlyph" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="#3B82F6" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 简洁复选框 -->
+        <Style x:Key="SimpleCheckBox" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{StaticResource ClrText2}" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <Border x:Name="Box" Width="18" Height="18" CornerRadius="5"
+                                    Background="#0B1423" BorderBrush="#3A4E6E" BorderThickness="1.5"
+                                    VerticalAlignment="Center">
+                                <TextBlock x:Name="CheckGlyph" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets"
+                                           FontSize="10" Foreground="White" HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" Visibility="Collapsed" />
+                            </Border>
+                            <ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="#2563EB" />
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#2563EB" />
+                                <Setter TargetName="CheckGlyph" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#60A5FA" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 安装模式卡片单选 -->
+        <Style x:Key="ModeRadio" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{StaticResource ClrText}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Card" Background="#121D2F" BorderBrush="#22324A" BorderThickness="1"
+                                CornerRadius="13" Padding="15,13">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter VerticalAlignment="Center" />
+                                <Border x:Name="Ring" Grid.Column="1" Width="20" Height="20" CornerRadius="10"
+                                        Background="#0B1423" BorderBrush="#3A4E6E" BorderThickness="1.5"
+                                        VerticalAlignment="Top" Margin="8,2,0,0">
+                                    <Ellipse x:Name="Dot" Width="10" Height="10" Fill="#3B82F6" Visibility="Collapsed" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card" Property="Background" Value="#13243F" />
+                                <Setter TargetName="Card" Property="BorderBrush" Value="#3B82F6" />
+                                <Setter TargetName="Ring" Property="BorderBrush" Value="#3B82F6" />
+                                <Setter TargetName="Dot" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="#3B82F6" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 进度条 -->
+        <Style x:Key="ModernProgress" TargetType="ProgressBar">
+            <Setter Property="Height" Value="10" />
+            <Setter Property="Background" Value="#1B2A40" />
+            <Setter Property="Foreground" Value="#3B82F6" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid>
+                            <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="5" />
+                            <Border x:Name="PART_Indicator" HorizontalAlignment="Left"
+                                    Background="{TemplateBinding Foreground}" CornerRadius="5" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Border.Resources>
+
+    <Grid x:Name="RootGrid">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="252" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- 左侧步骤栏 -->
+        <Border Grid.Column="0" CornerRadius="16,0,0,16">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#132848" Offset="0" />
+                    <GradientStop Color="#0C1627" Offset="0.58" />
+                    <GradientStop Color="#0A0F19" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid Margin="24,28,24,22">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Logo 与标题 -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal">
+                    <Border Width="54" Height="54" CornerRadius="15">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#2563EB" Offset="0" />
+                                <GradientStop Color="#60A5FA" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="Y" FontSize="30" FontWeight="Bold" Foreground="White"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-2,0,0" />
+                    </Border>
+                    <StackPanel Margin="13,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Y压缩" FontSize="23" FontWeight="SemiBold" Foreground="White" />
+                        <TextBlock x:Name="SidebarSubtitle" Text="安装程序 · v1.0.0" FontSize="11.5"
+                                   Foreground="#93C5FD" Margin="0,3,0,0" />
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Grid.Row="1" Text="轻量 · 无广告 · 不捆绑" FontSize="11" Foreground="#64748B"
+                           Margin="2,14,0,0" />
+
+                <!-- 步骤 -->
+                <StackPanel Grid.Row="2" Margin="0,34,0,0">
+                    <Border x:Name="Step1Bg" Height="44" CornerRadius="10" Background="Transparent"
+                            BorderBrush="Transparent" BorderThickness="1" Margin="0,0,0,5">
+                        <Grid Margin="10,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="Step1Dot" Width="26" Height="26" CornerRadius="13" Background="#152238">
+                                <Grid>
+                                    <TextBlock x:Name="Step1Num" Text="1" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="Step1Check" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets"
+                                               FontSize="11" Foreground="White" HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" Visibility="Collapsed" />
+                                </Grid>
+                            </Border>
+                            <TextBlock x:Name="Step1Label" Grid.Column="1" Text="欢迎" FontSize="13.5"
+                                       Foreground="#64748B" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        </Grid>
+                    </Border>
+                    <Border x:Name="Step2Bg" Height="44" CornerRadius="10" Background="Transparent"
+                            BorderBrush="Transparent" BorderThickness="1" Margin="0,0,0,5">
+                        <Grid Margin="10,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="Step2Dot" Width="26" Height="26" CornerRadius="13" Background="#152238">
+                                <Grid>
+                                    <TextBlock x:Name="Step2Num" Text="2" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="Step2Check" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets"
+                                               FontSize="11" Foreground="White" HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" Visibility="Collapsed" />
+                                </Grid>
+                            </Border>
+                            <TextBlock x:Name="Step2Label" Grid.Column="1" Text="安装位置" FontSize="13.5"
+                                       Foreground="#64748B" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        </Grid>
+                    </Border>
+                    <Border x:Name="Step3Bg" Height="44" CornerRadius="10" Background="Transparent"
+                            BorderBrush="Transparent" BorderThickness="1" Margin="0,0,0,5">
+                        <Grid Margin="10,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="Step3Dot" Width="26" Height="26" CornerRadius="13" Background="#152238">
+                                <Grid>
+                                    <TextBlock x:Name="Step3Num" Text="3" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="Step3Check" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets"
+                                               FontSize="11" Foreground="White" HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" Visibility="Collapsed" />
+                                </Grid>
+                            </Border>
+                            <TextBlock x:Name="Step3Label" Grid.Column="1" Text="安装选项" FontSize="13.5"
+                                       Foreground="#64748B" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        </Grid>
+                    </Border>
+                    <Border x:Name="Step4Bg" Height="44" CornerRadius="10" Background="Transparent"
+                            BorderBrush="Transparent" BorderThickness="1" Margin="0,0,0,5">
+                        <Grid Margin="10,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="Step4Dot" Width="26" Height="26" CornerRadius="13" Background="#152238">
+                                <Grid>
+                                    <TextBlock x:Name="Step4Num" Text="4" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="Step4Check" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets"
+                                               FontSize="11" Foreground="White" HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" Visibility="Collapsed" />
+                                </Grid>
+                            </Border>
+                            <TextBlock x:Name="Step4Label" Grid.Column="1" Text="正在安装" FontSize="13.5"
+                                       Foreground="#64748B" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        </Grid>
+                    </Border>
+                    <Border x:Name="Step5Bg" Height="44" CornerRadius="10" Background="Transparent"
+                            BorderBrush="Transparent" BorderThickness="1">
+                        <Grid Margin="10,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="Step5Dot" Width="26" Height="26" CornerRadius="13" Background="#152238">
+                                <Grid>
+                                    <TextBlock x:Name="Step5Num" Text="5" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="Step5Check" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets"
+                                               FontSize="11" Foreground="White" HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" Visibility="Collapsed" />
+                                </Grid>
+                            </Border>
+                            <TextBlock x:Name="Step5Label" Grid.Column="1" Text="完成" FontSize="13.5"
+                                       Foreground="#64748B" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- 底部安全说明 -->
+                <StackPanel Grid.Row="3">
+                    <Border Height="1" Background="#1B2A40" Margin="0,0,0,14" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE72E;" Style="{StaticResource Glyph}" FontSize="12" Foreground="#60A5FA"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Text="安全安装 · 不收集任何数据" FontSize="11" Foreground="#64748B"
+                                   Margin="7,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Text="需要 .NET 8 Desktop Runtime（x64）" FontSize="10.5" Foreground="#475569"
+                               Margin="0,6,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 右侧主区域 -->
+        <Border Grid.Column="1" CornerRadius="0,16,16,0" Background="{StaticResource ClrMain}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="46" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- 标题栏 -->
+                <Grid x:Name="TitleBar" Grid.Row="0" Background="Transparent">
+                    <TextBlock x:Name="TitleBarText" Text="Y压缩 安装程序" FontSize="12" Foreground="#64748B"
+                               VerticalAlignment="Center" Margin="34,0,0,0" />
+                    <Button x:Name="BtnClose" Style="{StaticResource CloseBtn}" HorizontalAlignment="Right"
+                            VerticalAlignment="Center" Margin="0,0,14,0">
+                        <TextBlock Text="&#xE8BB;" Style="{StaticResource Glyph}" FontSize="10" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    </Button>
+                </Grid>
+
+                <!-- 页面容器 -->
+                <Grid x:Name="PagesHost" Grid.Row="1" Margin="34,2,34,4">
+
+                    <!-- 欢迎页 -->
+                    <Grid x:Name="PageWelcome" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Border x:Name="ForcedNoticeCard" Grid.Row="0" Background="#2A2110" BorderBrush="#6B4E16"
+                                BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,14"
+                                Visibility="Collapsed">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="28" Height="28" CornerRadius="8" Background="#3B2A0B" VerticalAlignment="Top">
+                                    <TextBlock Text="&#xE7BA;" Style="{StaticResource Glyph}" FontSize="12" Foreground="#FBBF24"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock x:Name="TxtForcedNotice" Grid.Column="1" Margin="10,0,0,0" FontSize="12.5"
+                                           Foreground="#FDE68A" TextWrapping="Wrap" LineHeight="19" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <TextBlock x:Name="WelcomeTitle" Grid.Row="1" Text="欢迎安装 Y压缩" Style="{StaticResource PageTitle}" />
+                        <TextBlock x:Name="WelcomeSubtitle" Grid.Row="2" Text="只需几步，把轻量、无广告的压缩解压工具安装到你的电脑。"
+                                   Style="{StaticResource PageSubtitle}" Margin="0,8,0,16" />
+
+                        <UniformGrid Grid.Row="3" Rows="2" Columns="2" Height="196" VerticalAlignment="Top">
+                            <Border Background="#121D2F" BorderBrush="#22324A" BorderThickness="1" CornerRadius="12"
+                                    Padding="13,10" Margin="0,0,10,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="34" Height="34" CornerRadius="9" Background="#172B4D" VerticalAlignment="Top">
+                                        <TextBlock Text="&#xE7B8;" Style="{StaticResource Glyph}" FontSize="16" Foreground="#60A5FA"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                        <TextBlock Text="解压全格式" FontSize="13" FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                        <TextBlock Text="YZP 专属格式 + ZIP / 7Z / RAR / TAR / GZ 等" FontSize="11.5" Foreground="#94A3B8" Margin="0,3,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            <Border Background="#121D2F" BorderBrush="#22324A" BorderThickness="1" CornerRadius="12"
+                                    Padding="13,10" Margin="0,0,0,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="34" Height="34" CornerRadius="9" Background="#172B4D" VerticalAlignment="Top">
+                                        <TextBlock Text="&#xE8B7;" Style="{StaticResource Glyph}" FontSize="16" Foreground="#60A5FA"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                        <TextBlock Text="高效压缩" FontSize="13" FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                        <TextBlock Text="YZP 专属格式 / ZIP / 7Z / TAR.GZ，支持加密" FontSize="11.5" Foreground="#94A3B8" Margin="0,3,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            <Border Background="#121D2F" BorderBrush="#22324A" BorderThickness="1" CornerRadius="12"
+                                    Padding="13,10" Margin="0,0,10,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="34" Height="34" CornerRadius="9" Background="#172B4D" VerticalAlignment="Top">
+                                        <TextBlock Text="&#xE8A5;" Style="{StaticResource Glyph}" FontSize="16" Foreground="#60A5FA"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                        <TextBlock Text="右键即用" FontSize="13" FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                        <TextBlock Text="资源管理器右键菜单与拖放操作" FontSize="11.5" Foreground="#94A3B8" Margin="0,3,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            <Border Background="#121D2F" BorderBrush="#22324A" BorderThickness="1" CornerRadius="12"
+                                    Padding="13,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="34" Height="34" CornerRadius="9" Background="#172B4D" VerticalAlignment="Top">
+                                        <TextBlock Text="&#xE72E;" Style="{StaticResource Glyph}" FontSize="16" Foreground="#60A5FA"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                        <TextBlock Text="安全干净" FontSize="13" FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                        <TextBlock Text="无广告、无捆绑，不联网上传文件" FontSize="11.5" Foreground="#94A3B8" Margin="0,3,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </UniformGrid>
+
+                        <StackPanel Grid.Row="4" Margin="0,20,0,0">
+                            <Border x:Name="RuntimeCard" CornerRadius="10" Background="#10251F" BorderBrush="#1E4D3F"
+                                    BorderThickness="1" Padding="12,9" Margin="0,0,0,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border x:Name="RuntimeIconBg" Width="28" Height="28" CornerRadius="8" Background="#123B32">
+                                        <TextBlock x:Name="RuntimeGlyph" Text="&#xE73E;" Style="{StaticResource Glyph}"
+                                                   FontSize="12" Foreground="#34D399" HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="RuntimeTitle" Text="运行环境已就绪" FontSize="12.5"
+                                                   FontWeight="SemiBold" Foreground="#D1FAE5" />
+                                        <TextBlock x:Name="RuntimeDetail" Text="已检测到 .NET 8 Desktop Runtime"
+                                                   FontSize="11.5" Foreground="#6EE7B7" Margin="0,1,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <Button x:Name="BtnDotNetDownload" Grid.Column="2" Content="打开下载页"
+                                            Style="{StaticResource SecondaryButton}" Height="30" MinHeight="30"
+                                            MinWidth="80" Padding="12,0" FontSize="12" Visibility="Collapsed" />
+                                </Grid>
+                            </Border>
+                            <StackPanel Orientation="Horizontal">
+                                <CheckBox x:Name="ChkAgree" Style="{StaticResource SimpleCheckBox}"
+                                          Content="我已阅读并同意 Y压缩 的许可说明" VerticalAlignment="Center" />
+                                <Button x:Name="BtnViewLicense" Content="查看《许可说明》" Style="{StaticResource LinkButton}"
+                                        Margin="4,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 安装位置页 -->
+                    <Grid x:Name="PageLocation" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="选择安装位置" Style="{StaticResource PageTitle}" />
+                        <TextBlock Grid.Row="1" Text="选择安装类型和目标文件夹。你可以使用默认位置，也可以安装到任意可写目录。"
+                                   Style="{StaticResource PageSubtitle}" Margin="0,8,0,14" />
+
+                        <TextBlock Grid.Row="2" Text="安装类型" Style="{StaticResource Caption}" Margin="0,0,0,7" />
+                        <Grid Grid.Row="3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <RadioButton x:Name="RbAll" GroupName="InstallMode" Style="{StaticResource ModeRadio}"
+                                         Margin="0,0,6,0">
+                                <StackPanel>
+                                    <TextBlock Text="为所有用户安装" FontSize="13.5" FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                    <TextBlock Text="需要管理员权限 · 可供本机所有用户使用" FontSize="11.5" Foreground="#94A3B8"
+                                               Margin="0,3,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="RbUser" Grid.Column="1" GroupName="InstallMode"
+                                         Style="{StaticResource ModeRadio}" Margin="6,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="仅为我安装" FontSize="13.5" FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                    <TextBlock Text="无需管理员权限 · 仅安装给当前用户" FontSize="11.5" Foreground="#94A3B8"
+                                               Margin="0,3,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </RadioButton>
+                        </Grid>
+
+                        <StackPanel Grid.Row="4" Margin="0,16,0,0">
+                            <TextBlock Text="安装目录" Style="{StaticResource Caption}" Margin="0,0,0,7" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="TxtInstallPath" Style="{StaticResource ModernTextBox}" />
+                                <Button x:Name="BtnBrowse" Grid.Column="1" Content="浏览…" Style="{StaticResource SecondaryButton}"
+                                        Height="44" MinHeight="44" MinWidth="92" Margin="10,0,0,0" />
+                            </Grid>
+                            <TextBlock x:Name="TxtPathError" Foreground="#F87171" FontSize="12" TextWrapping="Wrap"
+                                       Margin="2,6,0,0" Visibility="Collapsed" />
+                            <TextBlock x:Name="TxtSpaceInfo" Style="{StaticResource Caption}" Margin="2,6,0,0" />
+                        </StackPanel>
+
+                        <Border Grid.Row="5" VerticalAlignment="Bottom" Background="#111C2D" BorderBrush="#22324A"
+                                BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,14,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE7B8;" Style="{StaticResource Glyph}" FontSize="14" Foreground="#60A5FA"
+                                           VerticalAlignment="Top" Margin="0,2,10,0" />
+                                <TextBlock Grid.Column="1" FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" LineHeight="19"
+                                           Text="安装程序会写入：Y压缩.exe、使用说明、7-Zip 许可和卸载程序（uninstall.exe）。如果目录已存在，同名文件将被覆盖。" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- 安装选项页 -->
+                    <Grid x:Name="PageOptions" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="安装选项" Style="{StaticResource PageTitle}" />
+                        <TextBlock Grid.Row="1" Text="选择安装时要创建的快捷方式和集成项，稍后都可以在软件设置中调整。"
+                                   Style="{StaticResource PageSubtitle}" Margin="0,8,0,16" />
+
+                        <StackPanel Grid.Row="2">
+                            <CheckBox x:Name="ChkDesktop" Style="{StaticResource OptionCard}" IsChecked="True">
+                                <StackPanel>
+                                    <TextBlock Text="创建桌面快捷方式" FontSize="13.5" FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                    <TextBlock Text="在桌面放置“Y压缩”图标，方便快速启动" FontSize="12" Foreground="#94A3B8" Margin="0,3,0,0" />
+                                </StackPanel>
+                            </CheckBox>
+                            <CheckBox x:Name="ChkContext" Style="{StaticResource OptionCard}" IsChecked="True">
+                                <StackPanel>
+                                    <TextBlock Text="添加资源管理器右键菜单和“打开方式”" FontSize="13.5" FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                    <TextBlock Text="在当前用户下注册，无需额外权限；可在软件设置中随时开启或关闭" FontSize="12" Foreground="#94A3B8" Margin="0,3,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </CheckBox>
+                            <CheckBox x:Name="ChkLaunch" Style="{StaticResource OptionCard}" IsChecked="True">
+                                <StackPanel>
+                                    <TextBlock Text="安装完成后启动 Y压缩" FontSize="13.5" FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                    <TextBlock Text="点击“完成”后立即运行程序" FontSize="12" Foreground="#94A3B8" Margin="0,3,0,0" />
+                                </StackPanel>
+                            </CheckBox>
+                        </StackPanel>
+
+                        <Border Grid.Row="3" Background="#101D31" BorderBrush="#22324A" BorderThickness="1"
+                                CornerRadius="12" Padding="14,11" Margin="0,2,0,0">
+                            <StackPanel>
+                                <TextBlock Text="安装摘要" FontSize="12" FontWeight="SemiBold" Foreground="#93C5FD" />
+                                <TextBlock x:Name="TxtSummaryPath" FontSize="12.5" Foreground="#E2E8F0" TextWrapping="Wrap"
+                                           Margin="0,5,0,0" />
+                                <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
+                                    <Border Background="#172B4D" CornerRadius="6" Padding="8,3" Margin="0,0,7,0">
+                                        <TextBlock x:Name="TxtSummaryMode" FontSize="11.5" Foreground="#93C5FD" Text="为所有用户安装" />
+                                    </Border>
+                                    <Border Background="#172B4D" CornerRadius="6" Padding="8,3" Margin="0,0,7,0">
+                                        <TextBlock Text="约 8 MB 磁盘空间" FontSize="11.5" Foreground="#93C5FD" />
+                                    </Border>
+                                    <Border Background="#172B4D" CornerRadius="6" Padding="8,3">
+                                        <TextBlock Text="卸载程序随附" FontSize="11.5" Foreground="#93C5FD" />
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- 安装进度页 -->
+                    <Grid x:Name="PageInstalling" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBlock x:Name="TxtInstallTitle" Grid.Row="0" Text="正在安装 Y压缩" Style="{StaticResource PageTitle}" />
+                        <TextBlock x:Name="TxtInstallSubtitle" Grid.Row="1" Text="请稍候，安装程序正在把文件复制到你的电脑。"
+                                   Style="{StaticResource PageSubtitle}" Margin="0,8,0,18" />
+
+                        <Border Grid.Row="2" Background="#111C2D" BorderBrush="#22324A" BorderThickness="1"
+                                CornerRadius="14" Padding="22,20" VerticalAlignment="Top">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border x:Name="InstallPulse" Width="46" Height="46" CornerRadius="13" Background="#172B4D">
+                                        <TextBlock x:Name="InstallPulseGlyph" Text="&#xE896;" Style="{StaticResource Glyph}"
+                                                   FontSize="20" Foreground="#60A5FA" HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="13,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtInstallStatus" Text="正在准备安装…" FontSize="15.5"
+                                                   FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                        <TextBlock x:Name="TxtInstallDetail" Text="即将开始" FontSize="12" Foreground="#94A3B8"
+                                                   Margin="0,3,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,18,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ProgressBar x:Name="InstallProgress" Style="{StaticResource ModernProgress}"
+                                                 Minimum="0" Maximum="100" Value="0" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="TxtProgressPercent" Grid.Column="1" Text="0%" FontSize="14"
+                                               FontWeight="SemiBold" Foreground="#60A5FA" Width="48" TextAlignment="Right"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+
+                                <Border Height="1" Background="#1B2A40" Margin="0,18,0,14" />
+
+                                <StackPanel x:Name="StagesPanel">
+                                    <Grid x:Name="Stage1" Height="28">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="24" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="Stage1Glyph" Text="&#x25CF;" FontSize="9" Foreground="#475569" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="Stage1Label" Grid.Column="1" Text="准备安装目录" FontSize="12.5" Foreground="#64748B" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="Stage2" Height="28">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="24" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="Stage2Glyph" Text="&#x25CF;" FontSize="9" Foreground="#475569" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="Stage2Label" Grid.Column="1" Text="复制程序文件" FontSize="12.5" Foreground="#64748B" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="Stage3" Height="28">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="24" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="Stage3Glyph" Text="&#x25CF;" FontSize="9" Foreground="#475569" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="Stage3Label" Grid.Column="1" Text="创建快捷方式" FontSize="12.5" Foreground="#64748B" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="Stage4" Height="28">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="24" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="Stage4Glyph" Text="&#x25CF;" FontSize="9" Foreground="#475569" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="Stage4Label" Grid.Column="1" Text="注册右键菜单与卸载信息" FontSize="12.5" Foreground="#64748B" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Grid x:Name="Stage5" Height="28">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="24" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="Stage5Glyph" Text="&#x25CF;" FontSize="9" Foreground="#475569" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="Stage5Label" Grid.Column="1" Text="完成安装" FontSize="12.5" Foreground="#64748B" VerticalAlignment="Center" />
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- 完成页 -->
+                    <Grid x:Name="PageFinish" Visibility="Collapsed">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="520" Margin="0,-6,0,0">
+                            <Border x:Name="FinishIconBg" Width="82" Height="82" CornerRadius="41" HorizontalAlignment="Center">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#34D399" Offset="0" />
+                                        <GradientStop Color="#059669" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <TextBlock x:Name="FinishGlyph" Text="&#xE73E;" Style="{StaticResource Glyph}" FontSize="34"
+                                           Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock x:Name="FinishTitle" Text="安装完成" FontSize="26" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" Margin="0,18,0,0" />
+                            <TextBlock x:Name="FinishSubtitle" Text="Y压缩 已成功安装到你的电脑。" FontSize="13"
+                                       Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,8,0,0" TextWrapping="Wrap" />
+                            <Border Background="#111C2D" BorderBrush="#22324A" BorderThickness="1" CornerRadius="12"
+                                    Padding="14,12" Margin="0,20,0,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="34" Height="34" CornerRadius="9" Background="#172B4D" VerticalAlignment="Top">
+                                        <TextBlock Text="&#xE8B7;" Style="{StaticResource Glyph}" FontSize="15" Foreground="#60A5FA"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="11,0,0,0">
+                                        <TextBlock x:Name="FinishPathLabel" Text="安装位置" FontSize="11" Foreground="#64748B" />
+                                        <TextBlock x:Name="FinishPath" FontSize="13" Foreground="#E2E8F0" TextWrapping="Wrap"
+                                                   Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            <StackPanel x:Name="FinishChips" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0">
+                                <Border x:Name="FinishChipDesktop" Background="#10251F" CornerRadius="6" Padding="9,4" Margin="0,0,7,0">
+                                    <TextBlock Text="桌面快捷方式" FontSize="11.5" Foreground="#6EE7B7" />
+                                </Border>
+                                <Border x:Name="FinishChipContext" Background="#10251F" CornerRadius="6" Padding="9,4" Margin="0,0,7,0">
+                                    <TextBlock Text="右键菜单" FontSize="11.5" Foreground="#6EE7B7" />
+                                </Border>
+                                <Border Background="#172B4D" CornerRadius="6" Padding="9,4">
+                                    <TextBlock Text="卸载程序已就绪" FontSize="11.5" Foreground="#93C5FD" />
+                                </Border>
+                            </StackPanel>
+                            <Border x:Name="FinishRuntimeWarning" Background="#2A2110" BorderBrush="#6B4E16" BorderThickness="1"
+                                    CornerRadius="10" Padding="12,10" Margin="0,16,0,0" Visibility="Collapsed">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="未检测到 .NET 8 Desktop Runtime（x64）。启动 Y压缩 前需要先安装该运行时。"
+                                               FontSize="12" Foreground="#FCD34D" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <Button x:Name="BtnFinishDotNet" Grid.Column="1" Content="打开下载页"
+                                            Style="{StaticResource SecondaryButton}" Height="30" MinHeight="30" MinWidth="80"
+                                            Padding="12,0" FontSize="12" Margin="10,0,0,0" />
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 卸载确认页 -->
+                    <Grid x:Name="PageUninstallConfirm" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="卸载 Y压缩" Style="{StaticResource PageTitle}" />
+                        <TextBlock Grid.Row="1" Text="此操作将从你的电脑中移除 Y压缩。卸载完成后，如需再次使用可重新运行安装程序。"
+                                   Style="{StaticResource PageSubtitle}" Margin="0,8,0,16" />
+
+                        <Border Grid.Row="2" Background="#121D2F" BorderBrush="#22324A" BorderThickness="1"
+                                CornerRadius="12" Padding="16,14" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="将会移除以下内容" FontSize="13.5" FontWeight="SemiBold" Foreground="#F1F5F9" />
+                                <StackPanel Margin="0,12,0,0">
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="&#xE73E;" Style="{StaticResource Glyph}" FontSize="11" Foreground="#60A5FA" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="TxtUninstallDirLine" Grid.Column="1" FontSize="12.5" Foreground="#CBD5E1" TextWrapping="Wrap" />
+                                    </Grid>
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="&#xE73E;" Style="{StaticResource Glyph}" FontSize="11" Foreground="#60A5FA" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="开始菜单与桌面快捷方式" FontSize="12.5" Foreground="#CBD5E1" />
+                                    </Grid>
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="&#xE73E;" Style="{StaticResource Glyph}" FontSize="11" Foreground="#60A5FA" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="资源管理器右键菜单和“打开方式”注册项" FontSize="12.5" Foreground="#CBD5E1" />
+                                    </Grid>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="&#xE73E;" Style="{StaticResource Glyph}" FontSize="11" Foreground="#60A5FA" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="控制面板 / 设置中的卸载信息" FontSize="12.5" Foreground="#CBD5E1" />
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <CheckBox x:Name="ChkDeleteData" Grid.Row="3" Style="{StaticResource SimpleCheckBox}" IsChecked="True"
+                                  Content="同时删除设置、日志和 7-Zip 引擎缓存（YCompressData）"
+                                  Margin="2,16,0,0" />
+                    </Grid>
+                </Grid>
+
+                <!-- 底部按钮栏 -->
+                <Grid Grid.Row="2" Margin="34,0,34,22" Height="40">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="BtnBack" Grid.Column="0" Content="上一步" Style="{StaticResource GhostButton}"
+                            Visibility="Collapsed" />
+                    <TextBlock x:Name="TxtBusyFooter" Grid.Column="1" Text="正在安装，请稍候…" FontSize="12"
+                               Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Visibility="Collapsed" />
+                    <Button x:Name="BtnSecondary" Grid.Column="2" Content="打开安装目录" Style="{StaticResource SecondaryButton}"
+                            Visibility="Collapsed" Margin="0,0,10,0" />
+                    <Button x:Name="BtnPrimary" Grid.Column="3" Content="下一步" Style="{StaticResource PrimaryButton}"
+                            IsDefault="True" />
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Border>

@@ -1,0 +1,518 @@
+<Window x:Class="YCompress.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="{Binding WindowTitle}"
+        Width="1160" Height="720"
+        MinWidth="860" MinHeight="540"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="Microsoft YaHei UI, Segoe UI"
+        FontSize="13"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        AllowDrop="True"
+        DragOver="Window_DragOver"
+        Drop="Window_Drop"
+        Closing="Window_Closing"
+        KeyDown="Window_KeyDown">
+
+    <Window.InputBindings>
+        <KeyBinding Key="O" Modifiers="Control" Command="{Binding OpenCommand}" />
+        <KeyBinding Key="E" Modifiers="Control" Command="{Binding ExtractCommand}" />
+        <KeyBinding Key="N" Modifiers="Control" Command="{Binding CreateCommand}" />
+        <KeyBinding Key="F5" Command="{Binding TestCommand}" />
+        <KeyBinding Key="A" Modifiers="Control" Command="{Binding SelectAllCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding CancelCommand}" />
+    </Window.InputBindings>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 顶部工具栏 -->
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1"
+                Padding="10,7">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <Button Style="{StaticResource ToolbarButton}" Command="{Binding OpenCommand}" ToolTip="打开压缩包 (Ctrl+O)"
+                            AutomationProperties.Name="打开">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE8E5;" />
+                            <TextBlock Text="打开" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource ToolbarButton}" Command="{Binding ExtractCommand}" ToolTip="解压到… (Ctrl+E)"
+                            AutomationProperties.Name="解压到">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE896;" />
+                            <TextBlock Text="解压到" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource ToolbarButton}" Command="{Binding ExtractHereCommand}" ToolTip="解压到当前文件夹"
+                            AutomationProperties.Name="解压到当前文件夹">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE8B7;" />
+                            <TextBlock Text="解压到当前" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource ToolbarButton}" Command="{Binding TestCommand}" ToolTip="测试压缩包完整性 (F5)"
+                            AutomationProperties.Name="测试压缩包">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE9D5;" />
+                            <TextBlock Text="测试" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Button>
+
+                    <Border Style="{StaticResource ToolbarSeparator}" />
+
+                    <Button Style="{StaticResource ToolbarButton}" Command="{Binding CreateCommand}" ToolTip="新建压缩包 (Ctrl+N)"
+                            AutomationProperties.Name="新建压缩包">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE710;" />
+                            <TextBlock Text="新建压缩包" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <Grid Grid.Column="1" Width="230" HorizontalAlignment="Right" Margin="12,0">
+                    <TextBox x:Name="SearchBox"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             Padding="30,6,8,6"
+                             ToolTip="搜索条目"
+                             AutomationProperties.Name="搜索条目" />
+                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                               Foreground="{DynamicResource TextTertiaryBrush}"
+                               VerticalAlignment="Center" Margin="10,0,0,0" IsHitTestVisible="False" />
+                    <TextBlock Text="搜索条目" Foreground="{DynamicResource TextTertiaryBrush}"
+                               VerticalAlignment="Center" Margin="30,0,0,0" IsHitTestVisible="False"
+                               Visibility="{Binding SearchText, Converter={StaticResource EmptyStringToVisibility}}" />
+                </Grid>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <ComboBox ItemsSource="{Binding EncodingOptions}"
+                              SelectedItem="{Binding SelectedEncodingOption}"
+                              ItemTemplate="{StaticResource LabelItemTemplate}"
+                              Width="150"
+                              ToolTip="ZIP 文件名编码（切换后重新读取列表）"
+                              AutomationProperties.Name="文件名编码" />
+                    <Button Style="{StaticResource IconButton}" Command="{Binding ToggleInfoPanelCommand}"
+                            ToolTip="显示/隐藏详情" Margin="4,0,0,0" AutomationProperties.Name="显示或隐藏详情">
+                        <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE8A0;" FontSize="15" />
+                    </Button>
+                    <Button Style="{StaticResource IconButton}" Command="{Binding SettingsCommand}"
+                            ToolTip="设置" Margin="2,0,0,0" AutomationProperties.Name="设置">
+                        <TextBlock Style="{StaticResource IconGlyph}" Text="&#xE713;" FontSize="16" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 主内容 -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Margin="12,12,6,6"
+                    Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="8">
+                <Grid>
+                    <DataGrid x:Name="EntriesGrid"
+                              ItemsSource="{Binding EntriesView}"
+                              SelectedItem="{Binding SelectedEntry, Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              SelectionUnit="FullRow"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="None"
+                              RowHeaderWidth="0"
+                              BorderThickness="0"
+                              Background="Transparent"
+                              RowHeight="32"
+                              ColumnHeaderHeight="34"
+                              EnableRowVirtualization="True"
+                              EnableColumnVirtualization="True"
+                              VirtualizingPanel.IsVirtualizing="True"
+                              VirtualizingPanel.VirtualizationMode="Recycling"
+                              ScrollViewer.CanContentScroll="True"
+                              CanUserReorderColumns="True"
+                              CanUserResizeColumns="True"
+                              CanUserSortColumns="True">
+                        <DataGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="解压选中项" Click="ExtractSelected_Click" />
+                                <MenuItem Header="复制完整路径" Click="CopyPath_Click" />
+                                <Separator />
+                                <MenuItem Header="全选" Click="SelectAll_Click" />
+                                <MenuItem Header="取消全选" Click="SelectNone_Click" />
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
+
+                        <DataGrid.Resources>
+                            <Style x:Key="RightHeader" TargetType="DataGridColumnHeader"
+                                   BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+                                <Setter Property="HorizontalContentAlignment" Value="Right" />
+                            </Style>
+                        </DataGrid.Resources>
+
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="38" CanUserSort="False" IsReadOnly="False">
+                                <DataGridTemplateColumn.Header>
+                                    <Button Style="{StaticResource IconButton}" Width="24" Height="24"
+                                            Command="{Binding DataContext.SelectAllCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            ToolTip="全选">
+                                        <TextBlock Text="&#xE73A;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    </Button>
+                                </DataGridTemplateColumn.Header>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="名称" SortMemberPath="FullPath" Width="*" MinWidth="240">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <TextBlock Text="{Binding IconGlyph}" FontFamily="Segoe MDL2 Assets"
+                                                       FontSize="14" Foreground="{DynamicResource AccentBrush}"
+                                                       Width="20" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding FullPath}" VerticalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding FullPath}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTextColumn Header="原始大小" Binding="{Binding SizeText}" SortMemberPath="Size" Width="96"
+                                                HeaderStyle="{StaticResource RightHeader}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Right" />
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="Margin" Value="0,0,10,0" />
+                                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="压缩后" Binding="{Binding PackedText}" SortMemberPath="PackedSize" Width="88"
+                                                HeaderStyle="{StaticResource RightHeader}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Right" />
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="Margin" Value="0,0,10,0" />
+                                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="压缩比" Binding="{Binding RatioText}" SortMemberPath="Ratio" Width="76"
+                                                HeaderStyle="{StaticResource RightHeader}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Right" />
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="Margin" Value="0,0,12,0" />
+                                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="修改时间" Binding="{Binding ModifiedText}" SortMemberPath="Modified" Width="148">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="Margin" Value="10,0,10,0" />
+                                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="CRC" Binding="{Binding CrcText}" SortMemberPath="Crc" Width="88">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="Margin" Value="10,0,10,0" />
+                                        <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+                                        <Setter Property="FontFamily" Value="Consolas, Cascadia Mono" />
+                                        <Setter Property="FontSize" Value="11" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- 空状态 -->
+                    <Grid Background="{DynamicResource SurfaceBrush}"
+                          Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24">
+                            <Border Width="92" Height="92" CornerRadius="24"
+                                    Background="{DynamicResource AccentSoftBrush}" HorizontalAlignment="Center">
+                                <TextBlock Text="&#xE7B8;" FontFamily="Segoe MDL2 Assets" FontSize="42"
+                                           Foreground="{DynamicResource AccentBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="把压缩包拖到这里" FontSize="22" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" Margin="0,18,0,6" />
+                            <TextBlock Text="支持 YZP 专属格式与 ZIP / 7Z / RAR / TAR / GZ / XZ / BZ2 / ISO / CAB"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" />
+                            <Button Content="打开压缩包" Style="{StaticResource AccentButton}"
+                                    Command="{Binding OpenCommand}" HorizontalAlignment="Center"
+                                    Margin="0,20,0,0" Padding="26,9" />
+                            <TextBlock Text="也可以拖入文件或文件夹来新建压缩包"
+                                       Foreground="{DynamicResource TextTertiaryBrush}" FontSize="12"
+                                       HorizontalAlignment="Center" Margin="0,12,0,0" />
+
+                            <StackPanel Margin="0,16,0,0" HorizontalAlignment="Center" MaxWidth="520"
+                                        Visibility="{Binding HasRecent, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="最近打开" FontSize="11" Foreground="{DynamicResource TextTertiaryBrush}"
+                                           HorizontalAlignment="Center" Margin="0,0,0,4" />
+                                <ItemsControl ItemsSource="{Binding RecentFiles}" HorizontalAlignment="Center">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Style="{StaticResource ToolbarButton}" Padding="10,4" MinHeight="26"
+                                                    HorizontalAlignment="Center"
+                                                    Command="{Binding DataContext.OpenRecentCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}" ToolTip="{Binding}">
+                                                <TextBlock Text="{Binding Converter={StaticResource FileNameConverter}}"
+                                                           Foreground="{DynamicResource AccentBrush}" FontSize="12"
+                                                           TextTrimming="CharacterEllipsis" MaxWidth="420" />
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- 详情面板 -->
+            <Border Grid.Column="1" Width="286" Margin="6,12,12,6"
+                    Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="8"
+                    Visibility="{Binding ShowInfoPanel, Converter={StaticResource BoolToVisibility}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="14,10,14,4">
+                        <TextBlock Text="压缩包信息" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
+
+                        <TextBlock Text="{Binding ArchiveName}" FontSize="15" FontWeight="SemiBold"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding ArchiveFullPath}" Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontSize="11" TextWrapping="Wrap" Margin="0,2,0,8" />
+
+                        <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="4" Padding="7,3"
+                                HorizontalAlignment="Left" Margin="0,0,0,8">
+                            <TextBlock Text="{Binding ArchiveFormatText}" Foreground="{DynamicResource AccentBrush}"
+                                       FontSize="11" FontWeight="SemiBold" />
+                        </Border>
+
+                        <Grid Margin="0,0,0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="条目" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding EntryCountText}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="文件 / 文件夹" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Grid.Column="1">
+                                <Run Text="{Binding FileCountText, Mode=OneWay}" />
+                                <Run Text=" / " />
+                                <Run Text="{Binding FolderCountText, Mode=OneWay}" />
+                            </TextBlock>
+                        </Grid>
+                        <Grid Margin="0,0,0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="原始大小" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding TotalSizeText}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="压缩后" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding TotalPackedText}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="压缩比" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding ArchiveRatioText}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="物理大小" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding ArchivePhysicalText}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="加密" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding ArchiveEncryptedText}" />
+                        </Grid>
+
+                        <Separator Margin="0,7" />
+
+                        <StackPanel Visibility="{Binding SelectedEntry, Converter={StaticResource NullToVisibility}}">
+                            <TextBlock Text="选中条目" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,7" />
+                            <TextBlock Text="{Binding SelectedEntryPath}" TextWrapping="Wrap" FontSize="12" Margin="0,0,0,8" />
+
+                            <Grid Margin="0,0,0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="大小" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedEntrySizeText}" />
+                            </Grid>
+                            <Grid Margin="0,0,0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="压缩后" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedEntryPackedText}" />
+                            </Grid>
+                            <Grid Margin="0,0,0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="压缩比" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedEntryRatioText}" />
+                            </Grid>
+                            <Grid Margin="0,0,0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="修改时间" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedEntryModifiedText}" FontSize="12" />
+                            </Grid>
+                            <Grid Margin="0,0,0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="CRC" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedEntryCrcText}" FontFamily="Consolas, Cascadia Mono" FontSize="11" />
+                            </Grid>
+                            <Grid Margin="0,0,0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="方式" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedEntryMethodText}" />
+                            </Grid>
+                            <Grid Margin="0,0,0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="加密" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedEntryEncryptedText}" />
+                            </Grid>
+
+                            <Button Content="复制完整路径" Command="{Binding CopyPathCommand}"
+                                    HorizontalAlignment="Left" Margin="0,9,0,0" Padding="12,5" />
+                        </StackPanel>
+
+                        <TextBlock Text="在左侧选择条目查看详细信息"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" FontSize="12"
+                                   TextWrapping="Wrap" Margin="0,4,0,0"
+                                   Visibility="{Binding HasSelection, Converter={StaticResource InverseBoolToVisibility}}" />
+
+                        <Button Content="关闭压缩包" Command="{Binding CloseArchiveCommand}"
+                                HorizontalAlignment="Left" Margin="0,7,0,0" Padding="12,5" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- 状态栏 -->
+        <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0"
+                Padding="12,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding StatusText}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding ArchiveSummary}" Foreground="{DynamicResource TextTertiaryBrush}"
+                               Margin="14,0,0,0" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
+                            Margin="12,0,16,0"
+                            Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}">
+                    <ProgressBar Width="180" Height="6" Value="{Binding ProgressValue, Mode=OneWay}"
+                                 IsIndeterminate="{Binding IsProgressIndeterminate}"
+                                 VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding ProgressText}" Width="42" TextAlignment="Right"
+                               Foreground="{DynamicResource TextSecondaryBrush}" Margin="8,0,0,0" />
+                    <TextBlock Text="{Binding SpeedText}" Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="10,0,0,0" />
+                    <TextBlock Text="{Binding RemainingText}" Foreground="{DynamicResource TextTertiaryBrush}"
+                               Margin="8,0,0,0" />
+                    <Button Content="取消" Command="{Binding CancelCommand}" Margin="10,0,0,0" Padding="10,3" MinHeight="24" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
+                            Visibility="{Binding HasArchive, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{Binding SelectedCountText}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Text="·" Foreground="{DynamicResource TextTertiaryBrush}" Margin="8,0" />
+                    <TextBlock Text="{Binding EntryCountText}" Foreground="{DynamicResource TextSecondaryBrush}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
