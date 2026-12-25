@@ -7,7 +7,7 @@
 - **直接下载**：[`YCompress-v1.0.0-win-x64.exe`](https://github.com/YZMC0329/YCompress/releases/download/v1.0.0/YCompress-v1.0.0-win-x64.exe)（与 `dist\Y压缩.exe` 相同）
 - **单文件 EXE**：`dist\Y压缩.exe`（约 3.2 MB，主程序 + 内置现代安装 / 修复向导 + 内置卸载程序，**不依赖任何其他文件**）
 - **使用方式**：直接双击 `dist\Y压缩.exe`。如果当前目录缺少 `7-Zip-License.txt`、`uninstall.exe`、`使用说明.txt`，会自动强制进入内置安装程序；安装完成后从安装目录启动 `Y压缩.exe` 即可直接打开主界面。
-- **宣传片与宣传图**：[`YCompress-promo-1080p.mp4`](https://github.com/YZMC0329/YCompress/releases/download/v1.0.0/YCompress-promo-1080p.mp4)（60 秒 / 1080p，代码生成，无人声解说）；4:3 宣传图 [`promo\Y压缩宣传图-4x3.png`](promo/Y压缩宣传图-4x3.png)（2000×1500）。源码与重新生成方法见 [`promo/README.md`](promo/README.md)
+- **宣传片与宣传图**：[`YCompress-promo-1080p.mp4`](https://github.com/YZMC0329/YCompress/releases/download/v1.0.0/YCompress-promo-1080p.mp4)（60 秒 / 1080p，代码生成，无人声解说）；横版 4:3 [`promo\Y压缩宣传图-4x3.png`](promo/Y压缩宣传图-4x3.png)（2000×1500）、竖版 3:4 [`promo\Y压缩宣传图-3x4.png`](promo/Y压缩宣传图-3x4.png)（1500×2000）。源码与重新生成方法见 [`promo/README.md`](promo/README.md)
 - **默认安装位置**：优先使用 **D 盘** —— “为所有用户安装”默认 `D:\Program Files\Y压缩`，“仅为我安装”默认 `D:\YCompress`；安装位置页可改为任意目录，不会默认往 C 盘安装程序文件。
 - **系统要求**：Windows 10 1809 及以上 / Windows 11，x64
 - **运行时**：Y压缩（含内置安装向导）需要 **.NET 8 Desktop Runtime（x64）**。若目标电脑未安装，直接运行 EXE 时 Windows 会给出安装引导；也可以执行：

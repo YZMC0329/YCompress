@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * 渲染 4:3 宣传图（2000x1500）：
- *   node tools/render-poster.mjs
- * 输出：promo/Y压缩宣传图-4x3.png
+ * 渲染宣传图（无头 Edge + CDP）：
+ *   node tools/render-poster.mjs             # 横版 4:3（2000x1500）-> promo/Y压缩宣传图-4x3.png
+ *   node tools/render-poster.mjs --vertical  # 竖版 3:4（1500x2000）-> promo/Y压缩宣传图-3x4.png
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -11,7 +11,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const WIDTH = 2000, HEIGHT = 1500;
+const VERTICAL = process.argv.includes('--vertical');
+const WIDTH = VERTICAL ? 1500 : 2000;
+const HEIGHT = VERTICAL ? 2000 : 1500;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function findEdge() {
@@ -82,7 +84,8 @@ async function main() {
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false, screenWidth: WIDTH, screenHeight: HEIGHT });
-    await cdp.send('Page.navigate', { url: pathToFileURL(path.join(ROOT, 'poster', 'poster.html')).href });
+    const htmlName = VERTICAL ? 'vertical.html' : 'poster.html';
+    await cdp.send('Page.navigate', { url: pathToFileURL(path.join(ROOT, 'poster', htmlName)).href });
     let ready = false;
     for (let i = 0; i < 200; i++) {
       try {
@@ -94,7 +97,7 @@ async function main() {
     }
     if (!ready) throw new Error('宣传图页面未就绪');
     const shot = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
-    const out = path.join(ROOT, 'Y压缩宣传图-4x3.png');
+    const out = path.join(ROOT, VERTICAL ? 'Y压缩宣传图-3x4.png' : 'Y压缩宣传图-4x3.png');
     fs.writeFileSync(out, Buffer.from(shot.data, 'base64'));
     console.log(`Poster -> ${out} (${(fs.statSync(out).size / 1024).toFixed(0)} KB, ${WIDTH}x${HEIGHT})`);
   } finally {

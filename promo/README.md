@@ -4,15 +4,24 @@
 
 > 本地执行 `build.ps1` 时输出到 `promo/Y压缩宣传片.mp4`（约 84 MB）；该视频作为 Release 资源分发，不纳入 Git 仓库历史。
 
-## 4:3 宣传图
+## 宣传图（横版 4:3 / 竖版 3:4）
+
+**横版 4:3**
 
 - [`Y压缩宣传图-4x3.png`](Y压缩宣传图-4x3.png)（2000×1500，PNG，约 1.7 MB）
 - [`Y压缩宣传图-4x3.jpg`](Y压缩宣传图-4x3.jpg)（2000×1500，JPEG，约 0.4 MB）
 
-内容：真实主界面、YZP 专属格式卡片、常见压缩软件对比表、四张功能卡片（YZP 专属格式 / 安全加密 / 全格式兼容 / 单文件一体安装）。
+**竖版 3:4**
 
-- 源码：`poster/poster.html`、`poster/poster.css`、`poster/poster.js`
-- 重新生成：`node promo\tools\render-poster.mjs`
+- [`Y压缩宣传图-3x4.png`](Y压缩宣传图-3x4.png)（1500×2000，PNG，约 1.7 MB）
+- [`Y压缩宣传图-3x4.jpg`](Y压缩宣传图-3x4.jpg)（1500×2000，JPEG，约 0.4 MB）
+
+内容：真实主界面、YZP 专属格式卡片、常见压缩软件对比表、四张功能卡片（YZP 专属格式 / 安全加密 / 全格式兼容 / 单文件一体安装）。竖版把同一套内容重新编排为「文案 + 真实界面」「YZP 横幅」「2×2 功能卡」「全宽对比表」，适合手机端与竖版社交平台。
+
+- 横版源码：`poster/poster.html`、`poster/poster.css`、`poster/poster.js`
+- 竖版源码：`poster/vertical.html`、`poster/vertical.css`、`poster/vertical.js`
+- 重新生成横版：`node promo\tools\render-poster.mjs`
+- 重新生成竖版：`node promo\tools\render-poster.mjs --vertical`
 
 ## 宣传片规格
 
@@ -44,8 +53,10 @@
 ```text
 promo/
 ├─ README.md
-├─ Y压缩宣传图-4x3.png       # 4:3 宣传图（2000×1500，PNG）
-├─ Y压缩宣传图-4x3.jpg       # 4:3 宣传图（2000×1500，JPEG）
+├─ Y压缩宣传图-4x3.png       # 横版 4:3 宣传图（2000×1500，PNG）
+├─ Y压缩宣传图-4x3.jpg       # 横版 4:3 宣传图（2000×1500，JPEG）
+├─ Y压缩宣传图-3x4.png       # 竖版 3:4 宣传图（1500×2000，PNG）
+├─ Y压缩宣传图-3x4.jpg       # 竖版 3:4 宣传图（1500×2000，JPEG）
 ├─ src/
 │  ├─ index.html              # 全部场景的语义化 DOM 结构
 │  ├─ styles.css              # 视觉系统、排版、卡片、对比表
@@ -56,15 +67,18 @@ promo/
 │     ├─ ui-test-result.png
 │     └─ ui-installer-welcome.png
 ├─ poster/
-│  ├─ poster.html             # 4:3 宣传图 DOM 结构
-│  ├─ poster.css              # 宣传图版式与视觉样式
-│  └─ poster.js               # 背景粒子绘制与资源预加载
+│  ├─ poster.html             # 横版 4:3 宣传图 DOM 结构
+│  ├─ poster.css              # 横版版式与视觉样式
+│  ├─ poster.js               # 横版背景粒子与资源预加载
+│  ├─ vertical.html           # 竖版 3:4 宣传图 DOM 结构
+│  ├─ vertical.css            # 竖版版式与视觉样式
+│  └─ vertical.js             # 竖版背景粒子与资源预加载
 └─ tools/
    ├─ make-demo-content.ps1   # 生成演示文件并用 CLI 创建演示 YZP 压缩包
    ├─ capture-ui-assets.ps1   # UI 自动化采集真实界面截图（并裁掉系统标题栏 / 浮层）
    ├─ synth-audio.mjs         # 纯代码合成配乐与音效（100 BPM，无人声）
    ├─ render.mjs               # 无头 Edge + CDP 逐帧渲染（--stills 可导出任意时刻预览）
-   ├─ render-poster.mjs        # 无头 Edge 渲染 2000×1500 宣传图
+   ├─ render-poster.mjs        # 无头 Edge 渲染宣传图（默认 4:3；--vertical 为 3:4）
    └─ build.ps1                # 一键合成音频 → 渲染 1800 帧 → 编码 MP4
 ```
 
@@ -80,8 +94,9 @@ powershell -ExecutionPolicy Bypass -File promo\tools\capture-ui-assets.ps1
 # 2) 合成音频 + 渲染帧 + 编码成片
 powershell -ExecutionPolicy Bypass -File promo\tools\build.ps1
 
-# 3) 重新渲染 4:3 宣传图（输出 promo\Y压缩宣传图-4x3.png）
+# 3) 重新渲染宣传图（横版输出 promo\Y压缩宣传图-4x3.png，竖版输出 promo\Y压缩宣传图-3x4.png）
 node promo\tools\render-poster.mjs
+node promo\tools\render-poster.mjs --vertical
 ```
 
 也可以只做其中一步：
