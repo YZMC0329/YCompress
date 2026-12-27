@@ -15,6 +15,7 @@ tools/_downloads/
 .idea/
 
 # 临时与日志
+.wrangler/
 *.log
 *.tmp
 test-*/

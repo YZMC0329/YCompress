@@ -24,7 +24,7 @@
 
 下载站是纯静态站点，源码位于 [`site/`](site/)，使用 Cloudflare Pages 托管（免费 `*.pages.dev` 子域名，无需购买域名）：
 
-- **在线地址**：<https://ycompress-download.pages.dev>（首次部署后生效）
+- **在线地址**：<https://yzipwin.pages.dev>
 - **站内直链**：`site/downloads/YCompress-v1.0.0-win-x64.exe`（3,200,641 字节，SHA-256 `B17A8A4FC0917A7B9C692DB4EA60640973F73630709352068BEC1D93814ABAFB`，与 GitHub Release 资源完全一致）
 - **站内短链**（`site/_redirects`）：`/download`、`/download/windows` 重定向到站内 EXE；`/github`、`/releases` 重定向到 GitHub 仓库 / Releases
 - **Web 版宣传片**：`site/assets/video/YCompress-promo-web.mp4`（约 23.92 MiB，1080p H.264 + AAC，低于 Cloudflare Pages 单文件 25 MiB 上限；原始 84 MB 版仍通过 GitHub Release 分发）
@@ -39,7 +39,7 @@ npx serve site
 python -m http.server 8080 -d site
 
 # 部署到 Cloudflare Pages（需要已登录 Wrangler 或设置 CLOUDFLARE_API_TOKEN）
-npx wrangler pages deploy site --project-name ycompress-download
+npx wrangler pages deploy site --project-name yzipwin
 ```
 
 也可以在 Cloudflare Dashboard → Workers & Pages 中连接本仓库，构建命令留空、输出目录填 `site`；或直接上传 `site/` 目录。项目配置见 [`wrangler.toml`](wrangler.toml)。
