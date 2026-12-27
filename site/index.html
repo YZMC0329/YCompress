@@ -47,6 +47,7 @@
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="site-header" id="siteHeader">
@@ -126,7 +127,7 @@
           <div><b>YZP 专属格式</b><span>仅 Y压缩 可读写</span></div>
         </div>
         <div class="float-card float-ok">
-          <span class="float-check" aria-hidden="true">✓</span>
+          <span class="float-check" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>
           <div><b>测试结果：完整</b><span>逐文件 CRC32 全部通过</span></div>
         </div>
       </div>
@@ -233,12 +234,12 @@
           <h2>不是 ZIP，也不是 7Z。<br>只认 <em>Y压缩</em>。</h2>
           <p>YZP 是 Y压缩 自有的压缩格式：以文件头魔数 <code>YZPACK</code> 识别，不依赖扩展名。第三方解压工具无法打开它——这是设计目标，不是兼容性缺陷。</p>
           <ul class="check-list">
-            <li><span class="tick">✓</span>魔数识别：改名为 .zip / .7z 仍由 Y压缩 按 YZP 打开</li>
-            <li><span class="tick">✓</span>Brotli 压缩（级别 0 仅存储，1–9 可调）</li>
-            <li><span class="tick">✓</span>可选密码同时加密文件名、目录与内容</li>
-            <li><span class="tick">✓</span>PBKDF2-HMAC-SHA256（210,000 次）+ AES-256-GCM / CBC + HMAC</li>
-            <li><span class="tick">✓</span>逐文件 CRC32 校验；损坏条目跳过并列出</li>
-            <li><span class="tick">✓</span>密码全程在 Y压缩 内处理，不传给 7-Zip 子进程</li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>魔数识别：改名为 .zip / .7z 仍由 Y压缩 按 YZP 打开</li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Brotli 压缩（级别 0 仅存储，1–9 可调）</li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>可选密码同时加密文件名、目录与内容</li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>PBKDF2-HMAC-SHA256（210,000 次）+ AES-256-GCM / CBC + HMAC</li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>逐文件 CRC32 校验；损坏条目跳过并列出</li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>密码全程在 Y压缩 内处理，不传给 7-Zip 子进程</li>
           </ul>
           <div class="btn-row">
             <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>下载体验 YZP</a>
@@ -452,9 +453,9 @@
           <h2>把 Y压缩 带回家</h2>
           <p>一个 EXE 完成主程序安装、修复与卸载。站内直链下载，无需网盘、无需注册、不捆绑任何其他软件。</p>
           <ul class="check-list">
-            <li><span class="tick">✓</span>站内直链下载 · 适合全球与移动网络访问</li>
-            <li><span class="tick">✓</span>公开 SHA-256 校验值，与 GitHub Release 一致</li>
-            <li><span class="tick">✓</span>项目代码 MIT 开源，可自行构建</li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>站内直链下载 · 适合全球与移动网络访问</li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>公开 SHA-256 校验值，与 GitHub Release 一致</li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>项目代码 MIT 开源，可自行构建</li>
           </ul>
           <div class="alt-links">
             <a href="https://github.com/YZMC0329/YCompress/releases" target="_blank" rel="noopener">GitHub Releases<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
